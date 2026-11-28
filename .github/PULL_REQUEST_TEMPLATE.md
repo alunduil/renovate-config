@@ -1,6 +1,6 @@
 ## Summary
 
-<!-- Why this change. Lead with the user-visible outcome, not the diff.
+<!-- Why this change. Lead with the user-visible outcome.
      Link the issue. -->
 
 ## Effect on consuming repositories
@@ -8,7 +8,7 @@
 <!-- A merged preset change reaches every consumer on its next Renovate
      run, with no PR in any of them. Say which PRs open, when they
      merge, and what waits for review.
-     Delete this section if no preset changes. -->
+     Delete this section if the PR changes no preset. -->
 
 ## Gotchas
 
