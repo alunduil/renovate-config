@@ -43,3 +43,10 @@ jobs:
       id-token: write
     with:
       hook-runner: prek
+
+  check-renovate-commits:
+    name: Check Renovate branch commits
+    uses: ./.github/workflows/check-renovate-commits.yml
+    permissions:
+      contents: read
+      pull-requests: read
