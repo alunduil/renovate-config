@@ -6,8 +6,8 @@ config:
   MD013:
     code_blocks: false
 overrides:
-  # GitHub shows the PR title above the body the template fills, so the
-  # template starts at `##`.
+  # The template becomes the PR body, which sits under the PR title, so
+  # it starts at `##`.
   - filter:
       - .github/PULL_REQUEST_TEMPLATE.md
     config:
