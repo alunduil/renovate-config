@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Alex Brandt <alunduil@gmail.com>
+# SPDX-License-Identifier: MIT
+---
+name: Review
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+jobs:
+  rerun-renovate-commit-checks:
+    name: Re-run Renovate commit checks
+    uses: ./.github/workflows/rerun-renovate-commit-checks.yml
+    permissions:
+      actions: write
