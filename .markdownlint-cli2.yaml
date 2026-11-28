@@ -5,3 +5,7 @@ config:
   # A SHA-pinned `uses:` line with its version comment can't wrap.
   MD013:
     code_blocks: false
+# GitHub shows the PR title above the body the template fills, so the
+# template starts at `##` and would fail MD041.
+ignores:
+  - .github/PULL_REQUEST_TEMPLATE.md
