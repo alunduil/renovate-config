@@ -79,13 +79,12 @@ Three kinds of breaking update merge anyway:
 
 - 0.x minors and patches to pre-commit hooks and GitHub Actions, which
   only change CI. Tools set by an action's inputs are excluded.
-- 0.x minors and patches to tools in the repository's own `mise.toml`
-  or `.mise/` directory, such as linters, which run only in the dev
-  container and CI. A release job's build tool still waits when the
-  repository extends [`hold-release-tool`](#release-build-tools) for
-  it. Tools pinned elsewhere, such as a dotfiles repository's host
-  config under `dot_config/mise/`, still wait: they run on a
-  workstation with its credentials.
+- 0.x minors and patches to dev and CI tools, such as linters, in the
+  repository's own `mise.toml` or `.mise/`. Other mise files, such as
+  a dotfiles repository's host config, still wait, since their tools
+  run with the user's credentials. A release job's build tool waits
+  when the repository extends
+  [`hold-release-tool`](#release-build-tools) for it.
 - `prek` patches, wherever a repository pins `prek`.
 
 Digest updates merge only for alunduil's own packages, such as a

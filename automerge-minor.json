@@ -27,17 +27,17 @@
       "automerge": false
     },
     {
-      "description": "A repository's own mise.toml pins dev and CI tools, which required checks run and nothing ships. A host config elsewhere, such as a dotfiles repository's, runs its tools with the user's credentials and keeps the hold. hold-release-tool keeps a release job's build tool held",
+      "description": "A re-pointed upstream tag arrives as a digest update, which skips the release-age wait. Only alunduil's own packages merge on checks alone",
+      "matchUpdateTypes": ["digest"],
+      "matchPackageNames": ["alunduil/**"],
+      "automerge": true
+    },
+    {
+      "description": "Tools in a repository's own mise.toml run only in the dev container and CI, so they merge on checks like hooks and actions. A host config in another file runs its tools with the user's credentials and stays held",
       "matchManagers": ["mise"],
       "matchFileNames": ["mise.toml", ".mise/**"],
       "matchUpdateTypes": ["minor", "patch"],
       "matchIsBreaking": true,
-      "automerge": true
-    },
-    {
-      "description": "A re-pointed upstream tag arrives as a digest update, which skips the release-age wait. Only alunduil's own packages merge on checks alone",
-      "matchUpdateTypes": ["digest"],
-      "matchPackageNames": ["alunduil/**"],
       "automerge": true
     },
     {
