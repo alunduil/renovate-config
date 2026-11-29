@@ -75,10 +75,16 @@ breaking waits for review. Semver marks every 0.x update, patches
 included. A scheme without a breaking-change rule, such as `loose` or
 `regex`, marks only majors, so its 0.x minors merge.
 
-Two kinds of breaking update merge anyway:
+Three kinds of breaking update merge anyway:
 
 - 0.x minors and patches to pre-commit hooks and GitHub Actions, which
   only change CI. Tools set by an action's inputs are excluded.
+- 0.x minors and patches to dev and CI tools, such as linters, in the
+  repository's own `mise.toml` or `.mise/`. Other mise files, such as
+  a dotfiles repository's host config, still wait, since their tools
+  run with the user's credentials. A release job's build tool waits
+  when the repository extends
+  [`hold-release-tool`](#release-build-tools) for it.
 - `prek` patches, wherever a repository pins `prek`.
 
 Digest updates merge only for alunduil's own packages, such as a
@@ -90,6 +96,10 @@ Extend the preset only when required checks on every PR run the
 pre-commit hooks and catch a broken dependency update. An action update
 in a workflow that PRs don't trigger, such as a deploy, stays untested
 until after merge.
+
+A 0.x tool in `mise.toml` that no required check runs merges untested.
+To review its updates, set `automerge: false` for it in the
+repository's `renovate.json`.
 
 A repository that pins `prek` needs a required check that runs
 `prek run --all-files`, since only that check catches a broken patch.
