@@ -133,6 +133,10 @@ jobs:
     permissions: {}
 
     steps:
+      - name: Fail Renovate branches for the automerge gate test
+        if: startsWith(github.head_ref, 'renovate/')
+        run: exit 1
+
       - name: Check self-test results
         env:
           SCOPE: ${{ needs.scope.result }}
