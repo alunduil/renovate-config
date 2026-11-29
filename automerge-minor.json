@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Opt-in automerge for non-breaking minor, patch, pin, and lock file updates, and for digests of alunduil's own packages. Also merges 0.x updates to pre-commit hooks and GitHub Actions, and prek patches.",
+  "description": "Opt-in automerge for non-breaking minor, patch, pin, and lock file updates, and for digests of alunduil's own packages. Also merges 0.x updates to pre-commit hooks, GitHub Actions, and tools in a repository's own mise.toml, and prek patches.",
   "lockFileMaintenance": { "automerge": true },
   "minor": { "automerge": true },
   "patch": { "automerge": true },
@@ -25,6 +25,14 @@
       "matchUpdateTypes": ["major"],
       "matchIsBreaking": true,
       "automerge": false
+    },
+    {
+      "description": "A repository's own mise.toml pins dev and CI tools, which required checks run and nothing ships. A host config elsewhere, such as a dotfiles repository's, runs its tools with the user's credentials and keeps the hold. hold-release-tool keeps a release job's build tool held",
+      "matchManagers": ["mise"],
+      "matchFileNames": ["mise.toml", ".mise/**"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchIsBreaking": true,
+      "automerge": true
     },
     {
       "description": "A re-pointed upstream tag arrives as a digest update, which skips the release-age wait. Only alunduil's own packages merge on checks alone",
