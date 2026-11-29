@@ -81,11 +81,10 @@ Two kinds of breaking update merge anyway:
   only change CI. Tools set by an action's inputs are excluded.
 - `prek` patches, wherever a repository pins `prek`.
 
-Digest updates to alunduil's own packages also merge, such as the
-"Update alunduil/renovate-config digest" PRs that move a `# main` pin
-on a shared workflow. Third-party digest updates wait for review,
-because a re-pointed upstream tag arrives as a digest update and digest
-updates skip the release-age wait.
+Digest updates merge only for alunduil's own packages, such as a
+shared workflow pinned to `# main`. Other digest updates wait for
+review. A re-pointed upstream tag arrives as a digest update, which
+skips the release-age wait.
 
 Extend the preset only when required checks on every PR run the
 pre-commit hooks and catch a broken dependency update. An action update
