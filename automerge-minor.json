@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Opt-in automerge for non-breaking minor, patch, pin, and lock file updates. Also merges 0.x updates to pre-commit hooks and GitHub Actions, and prek patches.",
+  "description": "Opt-in automerge for non-breaking minor, patch, pin, and lock file updates, and for digests of alunduil's own packages. Also merges 0.x updates to pre-commit hooks and GitHub Actions, and prek patches.",
   "lockFileMaintenance": { "automerge": true },
   "minor": { "automerge": true },
   "patch": { "automerge": true },
@@ -25,6 +25,12 @@
       "matchUpdateTypes": ["major"],
       "matchIsBreaking": true,
       "automerge": false
+    },
+    {
+      "description": "A re-pointed upstream tag arrives as a digest update, which skips the release-age wait. Only alunduil's own packages merge on checks alone",
+      "matchUpdateTypes": ["digest"],
+      "matchPackageNames": ["alunduil/**"],
+      "automerge": true
     },
     {
       "description": "Consumers that pin prek run it in a required check, so a broken 0.x patch fails before merge. Renovate updates every prek pin in one PR, so that check tests all of them",

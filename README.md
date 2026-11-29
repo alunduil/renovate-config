@@ -81,6 +81,11 @@ Two kinds of breaking update merge anyway:
   only change CI. Tools set by an action's inputs are excluded.
 - `prek` patches, wherever a repository pins `prek`.
 
+Digest updates merge only for alunduil's own packages, such as a
+shared workflow pinned to `# main`. Other digest updates wait for
+review. A re-pointed upstream tag arrives as a digest update, which
+skips the release-age wait.
+
 Extend the preset only when required checks on every PR run the
 pre-commit hooks and catch a broken dependency update. An action update
 in a workflow that PRs don't trigger, such as a deploy, stays untested
