@@ -1,4 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Deprecated and does nothing. The release-age wait covers a tampered update beside the publishing credential. Remove it from extends."
+  "description": "Deprecated: holds nothing. The release-age wait guards against a tampered release-job update. Remove it from extends."
 }

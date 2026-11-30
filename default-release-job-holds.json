@@ -1,4 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Deprecated and does nothing. The default preset no longer holds release-job files. Remove it from extends."
+  "description": "Deprecated: holds nothing. Remove it from extends."
 }

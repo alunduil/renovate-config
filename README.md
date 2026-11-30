@@ -63,9 +63,10 @@ Updates to a release job's workflow, composite actions, and build
 tools merge like any other update. The three-day release-age wait is
 the defence against a tampered release, since review or a CI run comes
 too late to catch one. Hold an update for review only where it can
-break something no required check sees. The `hold-release-job` and
-`hold-release-tool` presets now hold nothing; remove them from
-`extends`.
+break something no required check sees.
+
+The `hold-release-job` and `hold-release-tool` presets hold nothing.
+Remove them from `extends`.
 
 ### Minor updates
 

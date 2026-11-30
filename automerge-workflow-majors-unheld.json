@@ -1,4 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Deprecated and does nothing. Extend automerge-workflow-majors instead."
+  "description": "Deprecated: adds nothing. Extend automerge-workflow-majors instead."
 }
