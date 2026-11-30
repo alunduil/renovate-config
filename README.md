@@ -220,6 +220,12 @@ pass.
 - Renovate pins GitHub Actions and Docker images, dev container images
   included, to digests. Dev container features keep their tags because
   the dev container CLI rejects a feature pinned by tag and digest.
+- An action pinned by digest names its full version, such as
+  `# v4.2.1`. Renovate opens a PR to move a `# v4` pin to the latest
+  `v4` release. A full version tag shouldn't move, so Renovate opens
+  no digest PR when one does. New releases arrive as version updates
+  and wait out the release age. Branch pins such as `# main` and
+  Docker image digests still get digest updates.
 - A `# renovate: datasource=… depName=…` comment above a `*_VERSION`
   variable in a workflow or action file lets Renovate update that
   version.
