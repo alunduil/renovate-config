@@ -88,10 +88,8 @@ Three kinds of breaking update merge anyway:
 - 0.x minors and patches to `prek`, even when an action's
   `prek-version` input sets it.
 
-Digest updates merge only for alunduil's own packages, such as a
-shared workflow pinned to `# main`. Other digest updates wait for
-review. A re-pointed upstream tag arrives as a digest update, which
-skips the release-age wait.
+Digest updates merge once they clear the release-age wait, like
+versions. A re-pointed upstream tag arrives as a digest update.
 
 Extend the preset only when required checks on every PR run the
 pre-commit hooks and catch a broken dependency update. An action update
@@ -202,9 +200,15 @@ pass.
 
 ## What changes for a consuming repository
 
-- Update PRs wait until a release is three days old. Pins, digests,
+- Update PRs wait until a release is three days old. Digest updates
+  wait until their tag's push date is three days old. Pins
   and lock file maintenance carry no release date, so they skip the
   wait.
+- Digest updates with no push date skip the wait: GHCR, MCR, and
+  branch refs such as `# main`. So do Docker Hub
+  images with more than about 1,000 tags, such as `node`, `docker`,
+  `postgres`, and `redis`, because Docker Hub stops serving tag dates
+  to anonymous clients past that point.
 - Releases from registries that publish no dates, such as Hackage,
   also skip the wait. The Dependency Dashboard lists this as a warning
   under Repository Problems.
