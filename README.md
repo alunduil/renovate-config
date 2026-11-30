@@ -69,11 +69,12 @@ such as in `mise.toml`, see [Release build tools](#release-build-tools).
 
 ### Minor updates
 
-The `automerge-minor` preset merges minor, patch, and pin updates, and
-lock file maintenance. An update that the versioning scheme marks as
-breaking waits for review. Semver marks every 0.x update, patches
-included. A scheme without a breaking-change rule, such as `loose` or
-`regex`, marks only majors, so its 0.x minors merge.
+The `automerge-minor` preset merges minor, patch, pin, and digest
+updates, and lock file maintenance. An update that the versioning
+scheme marks as breaking waits for review. Semver marks every 0.x
+update, patches included. A scheme without a breaking-change rule,
+such as `loose` or `regex`, marks only majors, so its 0.x minors
+merge.
 
 Three kinds of breaking update merge anyway:
 
