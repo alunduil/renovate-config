@@ -1,11 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Opt-in automerge for digest updates and for non-breaking minor, patch, pin, and lock file updates. Also merges 0.x updates to pre-commit hooks, GitHub Actions, prek, and tools in a repository's own mise.toml.",
+  "description": "Opt-in automerge for digest updates and digest pins, and for non-breaking minor, patch, pin, and lock file updates. Also merges 0.x updates to pre-commit hooks, GitHub Actions, prek, and tools in a repository's own mise.toml.",
   "lockFileMaintenance": { "automerge": true },
   "minor": { "automerge": true },
   "patch": { "automerge": true },
   "pin": { "automerge": true },
   "digest": { "automerge": true },
+  "pinDigest": { "automerge": true },
   "packageRules": [
     {
       "description": "A breaking change, such as a semver 0.x minor, can pass every check and still break behaviour no test covers. Hooks and actions are exempt because they only change CI",
