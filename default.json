@@ -15,7 +15,8 @@
     "342169994+alunduil-hook-fix[bot]@users.noreply.github.com"
   ],
   "pre-commit": {
-    "enabled": true
+    "enabled": true,
+    "commitMessageTopic": "{{depName}}"
   },
   "minimumReleaseAge": "3 days",
   "minimumReleaseAgeBehaviour": "timestamp-optional",
