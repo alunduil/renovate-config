@@ -59,14 +59,16 @@ extending both:
 Listed last, `automerge-minor` holds workflow majors for review,
 because Renovate marks every major as breaking.
 
-Updates to a release job's workflow, composite actions, and build
-tools merge like any other update. The three-day release-age wait is
-the defence against a tampered release, since review or a CI run comes
-too late to catch one. Hold an update for review only where it can
-break something no required check sees.
+Updates to bundled runtime dependencies and to a release job's
+workflow, composite actions, and build tools merge like any other
+update. The three-day release-age wait is the defence against a
+tampered release, since review or a CI run comes too late to catch
+one. Hold an update for review only where it can break something no
+required check sees.
 
-The `hold-release-job` and `hold-release-tool` presets hold nothing.
-Remove them from `extends`.
+The `hold-release-job`, `hold-release-tool`, and
+`hold-bundled-dependencies` presets hold nothing. Remove them from
+`extends`.
 
 ### Minor updates
 
@@ -114,14 +116,6 @@ for review.
 Extend it only when a required check on every PR runs each workflow
 these updates touch. Otherwise a major in a workflow no PR runs, such
 as a deploy, first runs after merge, on the default branch.
-
-### Bundled dependencies
-
-The `hold-bundled-dependencies` preset holds runtime dependency
-updates for review under either automerge preset. Extend it when the
-repository's package bundles its runtime dependencies and so ships
-their code. It covers npm, Cargo, Poetry, and PEP 621 runtime
-dependencies; lock file maintenance still automerges.
 
 ## Update GHC in a Haskell library
 
