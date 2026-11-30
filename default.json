@@ -27,8 +27,6 @@
       "description": "These update types carry no release timestamp, so the release-age wait would hold them forever without opening a PR",
       "matchUpdateTypes": [
         "pin",
-        "pinDigest",
-        "digest",
         "lockFileMaintenance",
         "lockfileUpdate",
         "rollback",
