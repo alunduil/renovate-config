@@ -85,8 +85,8 @@ Three kinds of breaking update merge anyway:
   run with the user's credentials. A release job's build tool waits
   when the repository extends
   [`hold-release-tool`](#release-build-tools) for it.
-- 0.x minors and patches to `prek`, wherever a repository pins it,
-  including an action's `prek-version` input.
+- 0.x minors and patches to `prek`, even when an action's
+  `prek-version` input sets it.
 
 Digest updates merge only for alunduil's own packages, such as a
 shared workflow pinned to `# main`. Other digest updates wait for

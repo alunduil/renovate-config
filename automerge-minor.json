@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Opt-in automerge for non-breaking minor, patch, pin, and lock file updates, and for digests of alunduil's own packages. Also merges 0.x updates to pre-commit hooks, GitHub Actions, and tools in a repository's own mise.toml, and prek 0.x minors and patches.",
+  "description": "Opt-in automerge for non-breaking minor, patch, pin, and lock file updates, and for digests of alunduil's own packages. Also merges 0.x updates to pre-commit hooks, GitHub Actions, prek, and tools in a repository's own mise.toml.",
   "lockFileMaintenance": { "automerge": true },
   "minor": { "automerge": true },
   "patch": { "automerge": true },
