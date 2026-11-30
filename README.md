@@ -59,13 +59,13 @@ extending both:
 Listed last, `automerge-minor` holds workflow majors for review,
 because Renovate marks every major as breaking.
 
-Updates in `.github/workflows/release.yml` and `.github/actions/**`,
-other than runner images, wait for review under either preset,
-because a release job runs them beside its publishing credential.
-Renovate can't tell which workflows call a composite action, so CI-only
-updates to a shared setup action wait too. To hold other files, see
-[Release jobs](#release-jobs). To hold a build tool pinned elsewhere,
-such as in `mise.toml`, see [Release build tools](#release-build-tools).
+Updates to a release job's workflow, composite actions, and build
+tools merge like any other update. The three-day release-age wait is
+the defence against a tampered release, since review or a CI run comes
+too late to catch one. Hold an update for review only where it can
+break something no required check sees. The `hold-release-job` and
+`hold-release-tool` presets now hold nothing; remove them from
+`extends`.
 
 ### Minor updates
 
@@ -83,9 +83,7 @@ Three kinds of breaking update merge anyway:
 - 0.x minors and patches to dev and CI tools, such as linters, in the
   repository's own `mise.toml` or `.mise/`. Other mise files, such as
   a dotfiles repository's host config, still wait, since their tools
-  run with the user's credentials. A release job's build tool waits
-  when the repository extends
-  [`hold-release-tool`](#release-build-tools) for it.
+  run with the user's credentials.
 - 0.x minors and patches to `prek`, even when an action's
   `prek-version` input sets it.
 
@@ -123,57 +121,6 @@ updates for review under either automerge preset. Extend it when the
 repository's package bundles its runtime dependencies and so ships
 their code. It covers npm, Cargo, Poetry, and PEP 621 runtime
 dependencies; lock file maintenance still automerges.
-
-### Release jobs
-
-The `hold-release-job` preset makes updates in one file wait for
-review. Runner images are exempt. Extend it when a release job runs a
-file outside the default hold, such as a deploy workflow:
-
-```json
-{
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "github>alunduil/renovate-config",
-    "github>alunduil/renovate-config:automerge-minor",
-    "github>alunduil/renovate-config:hold-release-job(.github/workflows/cd.yml)"
-  ]
-}
-```
-
-List it after the automerge presets, whose rules otherwise override
-the hold. An automerge rule in the repository's own `renovate.json`
-also overrides it.
-
-Add one entry per path or glob. Renovate splits the argument at commas,
-so a list holds only its first path, and a `{a,b}` glob holds nothing.
-
-### Release build tools
-
-A tampered build tool changes the package that publishes, even when the
-build job lacks the publishing credential. The `hold-release-tool`
-preset makes updates to one tool wait for review in every file that
-pins it. Extend it once for each compiler, build tool, or runtime that
-a release job installs from `mise.toml`, `package.json`, or another
-file outside the default hold:
-
-```json
-{
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "github>alunduil/renovate-config",
-    "github>alunduil/renovate-config:automerge-minor",
-    "github>alunduil/renovate-config:hold-release-tool(pypi:poetry)"
-  ]
-}
-```
-
-Pass the dependency name from the update PR's title, such as
-`pypi:poetry` or `node`. Majors, minors, patches, and digests all wait.
-Other tools in the same file, such as a linter that only CI runs, still
-automerge.
-
-As with `hold-release-job`, list it after the automerge presets.
 
 ## Update GHC in a Haskell library
 
