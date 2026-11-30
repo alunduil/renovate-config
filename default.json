@@ -5,6 +5,7 @@
     "config:best-practices",
     "security:openssf-scorecard",
     "customManagers:githubActionsVersions",
+    "helpers:pinGitHubActionDigestsToSemver",
     "github>alunduil/renovate-config:default-release-job-holds",
     "github>alunduil/renovate-config:rebase-lockfiles-only"
   ],
@@ -40,6 +41,13 @@
       "matchUpdateTypes": ["digest"],
       "matchPackageNames": ["alunduil/**"],
       "minimumReleaseAge": null
+    },
+    {
+      "description": "A full version tag such as v4.2.1 shouldn't move, so a new digest under it means the tag was re-pointed. New releases still arrive as version updates",
+      "matchDepTypes": ["action", "workflow"],
+      "matchUpdateTypes": ["digest"],
+      "matchCurrentValue": "/^v?\\d+\\.\\d+\\.\\d+$/",
+      "enabled": false
     },
     {
       "description": "Pin dev container images, which docker:pinDigests leaves unpinned because the dev container CLI rejects tag@digest on features",
