@@ -36,7 +36,7 @@
       "minimumReleaseAge": null
     },
     {
-      "description": "A branch ref such as # main ages from its latest commit, so a busy branch would never clear the wait. alunduil's own code isn't the re-pointed upstream tag the wait guards against",
+      "description": "alunduil's own packages need no guard against a re-pointed upstream tag. A branch ref such as # main ages from its latest commit, so a busy branch would never clear the wait",
       "matchUpdateTypes": ["digest"],
       "matchPackageNames": ["alunduil/**"],
       "minimumReleaseAge": null

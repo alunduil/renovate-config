@@ -88,8 +88,8 @@ Three kinds of breaking update merge anyway:
 - 0.x minors and patches to `prek`, even when an action's
   `prek-version` input sets it.
 
-Digest updates merge once they clear the release-age wait, like
-versions. A re-pointed upstream tag arrives as a digest update.
+Digest updates, such as a re-pointed upstream tag, merge once they
+clear the release-age wait.
 
 Extend the preset only when required checks on every PR run the
 pre-commit hooks and catch a broken dependency update. An action update
@@ -206,13 +206,12 @@ pass.
 - Digest updates to alunduil's own packages, such as a shared workflow
   pinned to `# main`, skip the wait. A branch ref ages from its latest
   commit, so a busy branch would never clear it.
-- Digest updates with no push date skip the wait, such as GHCR and MCR
-  images. So do Docker Hub images with more than about 1,000 tags,
-  such as `node`, `docker`, `postgres`, and `redis`, because Docker
-  Hub stops serving tag dates to anonymous clients past that point.
-- Releases from registries that publish no dates, such as Hackage,
-  also skip the wait. The Dependency Dashboard lists this as a warning
-  under Repository Problems.
+- Updates without a release date also skip the wait. These include
+  Hackage releases, GHCR and MCR digests, and digests of Docker Hub
+  images with more than about 1,000 tags, such as `node` and
+  `postgres`. Docker Hub lists only 1,000 tags to anonymous clients,
+  so Renovate gets no dates for larger images. The Dependency
+  Dashboard lists this as a warning under Repository Problems.
 - Automerge PRs merge once the branch ruleset's required checks pass,
   whatever other checks report. Keep automerge off in a repository
   without required checks.
