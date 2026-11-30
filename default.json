@@ -6,7 +6,6 @@
     "security:openssf-scorecard",
     "customManagers:githubActionsVersions",
     "helpers:pinGitHubActionDigestsToSemver",
-    "github>alunduil/renovate-config:default-release-job-holds",
     "github>alunduil/renovate-config:rebase-lockfiles-only"
   ],
   "timezone": "Europe/London",
