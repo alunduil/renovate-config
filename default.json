@@ -36,6 +36,12 @@
       "minimumReleaseAge": null
     },
     {
+      "description": "A branch ref such as # main ages from its latest commit, so a busy branch would never clear the wait. alunduil's own code isn't the re-pointed upstream tag the wait guards against",
+      "matchUpdateTypes": ["digest"],
+      "matchPackageNames": ["alunduil/**"],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "Pin dev container images, which docker:pinDigests leaves unpinned because the dev container CLI rejects tag@digest on features",
       "matchManagers": ["devcontainer"],
       "matchDepTypes": ["image"],

@@ -201,14 +201,15 @@ pass.
 ## What changes for a consuming repository
 
 - Update PRs wait until a release is three days old. Digest updates
-  wait until their tag's push date is three days old. Pins
-  and lock file maintenance carry no release date, so they skip the
-  wait.
-- Digest updates with no push date skip the wait: GHCR, MCR, and
-  branch refs such as `# main`. So do Docker Hub
-  images with more than about 1,000 tags, such as `node`, `docker`,
-  `postgres`, and `redis`, because Docker Hub stops serving tag dates
-  to anonymous clients past that point.
+  wait until their tag's push date is three days old. Pins and lock
+  file maintenance carry no release date, so they skip the wait.
+- Digest updates to alunduil's own packages, such as a shared workflow
+  pinned to `# main`, skip the wait. A branch ref ages from its latest
+  commit, so a busy branch would never clear it.
+- Digest updates with no push date skip the wait, such as GHCR and MCR
+  images. So do Docker Hub images with more than about 1,000 tags,
+  such as `node`, `docker`, `postgres`, and `redis`, because Docker
+  Hub stops serving tag dates to anonymous clients past that point.
 - Releases from registries that publish no dates, such as Hackage,
   also skip the wait. The Dependency Dashboard lists this as a warning
   under Repository Problems.
