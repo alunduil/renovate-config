@@ -27,14 +27,18 @@
       "description": "These update types carry no release timestamp, so the release-age wait would hold them forever without opening a PR",
       "matchUpdateTypes": [
         "pin",
-        "pinDigest",
-        "digest",
         "lockFileMaintenance",
         "lockfileUpdate",
         "rollback",
         "bump",
         "replacement"
       ],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "alunduil's own packages need no guard against a re-pointed upstream tag. A branch ref such as # main ages from its latest commit, so a busy branch would never clear the wait",
+      "matchUpdateTypes": ["digest"],
+      "matchPackageNames": ["alunduil/**"],
       "minimumReleaseAge": null
     },
     {

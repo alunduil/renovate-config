@@ -1,10 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Opt-in automerge for non-breaking minor, patch, pin, and lock file updates, and for digests of alunduil's own packages. Also merges 0.x updates to pre-commit hooks, GitHub Actions, prek, and tools in a repository's own mise.toml.",
+  "description": "Opt-in automerge for digest updates and for non-breaking minor, patch, pin, and lock file updates. Also merges 0.x updates to pre-commit hooks, GitHub Actions, prek, and tools in a repository's own mise.toml.",
   "lockFileMaintenance": { "automerge": true },
   "minor": { "automerge": true },
   "patch": { "automerge": true },
   "pin": { "automerge": true },
+  "digest": { "automerge": true },
   "packageRules": [
     {
       "description": "A breaking change, such as a semver 0.x minor, can pass every check and still break behaviour no test covers. Hooks and actions are exempt because they only change CI",
@@ -25,12 +26,6 @@
       "matchUpdateTypes": ["major"],
       "matchIsBreaking": true,
       "automerge": false
-    },
-    {
-      "description": "A re-pointed upstream tag arrives as a digest update, which skips the release-age wait. Only alunduil's own packages merge on checks alone",
-      "matchUpdateTypes": ["digest"],
-      "matchPackageNames": ["alunduil/**"],
-      "automerge": true
     },
     {
       "description": "Tools in a repository's own mise.toml run only in the dev container and CI, so they merge on checks like hooks and actions. A host config in another file runs its tools with the user's credentials and stays held",
