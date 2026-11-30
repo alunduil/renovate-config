@@ -61,9 +61,10 @@ because Renovate marks every major as breaking.
 
 Updates to bundled runtime dependencies and to a release job's
 workflow, composite actions, and build tools merge like any other
-update. The three-day release-age wait is the defence against a tampered release,
-since review or a CI run comes too late to catch one. Hold an update
-for review only where it can break something no required check sees.
+update. The three-day release-age wait is the defence against a
+tampered release, since review or a CI run comes too late to catch
+one. Hold an update for review only where it can break something no
+required check sees.
 
 The `hold-release-job`, `hold-release-tool`, and
 `hold-bundled-dependencies` presets hold nothing. Remove them from
