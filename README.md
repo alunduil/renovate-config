@@ -85,7 +85,8 @@ Three kinds of breaking update merge anyway:
   run with the user's credentials. A release job's build tool waits
   when the repository extends
   [`hold-release-tool`](#release-build-tools) for it.
-- `prek` patches, wherever a repository pins `prek`.
+- 0.x minors and patches to `prek`, wherever a repository pins it,
+  including an action's `prek-version` input.
 
 Digest updates merge only for alunduil's own packages, such as a
 shared workflow pinned to `# main`. Other digest updates wait for
@@ -102,7 +103,7 @@ To review its updates, set `automerge: false` for it in the
 repository's `renovate.json`.
 
 A repository that pins `prek` needs a required check that runs
-`prek run --all-files`, since only that check catches a broken patch.
+`prek run --all-files`, since only that check catches a broken update.
 Without one, set `automerge: false` for `prek` in the repository's
 `renovate.json`.
 
