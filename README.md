@@ -201,8 +201,9 @@ pass.
 ## What changes for a consuming repository
 
 - Update PRs wait until a release is three days old. Digest updates
-  wait until their tag's push date is three days old. Pins and lock
-  file maintenance carry no release date, so they skip the wait.
+  wait until the tag's push date is three days old, and so do PRs
+  that pin an image or action to a digest. Version pins and lock file
+  maintenance carry no release date, so they skip the wait.
 - Digest updates to alunduil's own packages, such as a shared workflow
   pinned to `# main`, skip the wait. A branch ref ages from its latest
   commit, so a busy branch would never clear it.
