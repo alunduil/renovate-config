@@ -218,8 +218,8 @@ pass.
   version.
 - Pre-commit hook updates, OSV vulnerability alerts, and weekly lock
   file maintenance are on.
-- Pre-commit hook PR titles name the hook repository right after
-  "update", such as "update renovatebot/pre-commit-hooks to v45.0.0".
+- A pre-commit hook PR's title reads like "chore(deps): update
+  renovatebot/pre-commit-hooks to v45.4.0".
 - Renovate changes the files `mise lock` writes under `.mise/locks/`
   only together with `mise.lock`, which records their digest.
 - Every PR carries the `dependencies` label and an OpenSSF Scorecard
