@@ -66,10 +66,6 @@ tampered release, since review or a CI run comes too late to catch
 one. Hold an update for review only where it can break something no
 required check sees.
 
-The `hold-release-job`, `hold-release-tool`, and
-`hold-bundled-dependencies` presets hold nothing. Remove them from
-`extends`.
-
 ### Minor updates
 
 The `automerge-minor` preset merges minor, patch, pin, and digest

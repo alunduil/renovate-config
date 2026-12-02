@@ -1,4 +1,0 @@
-{
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Deprecated: holds nothing. The release-age wait guards against a tampered build tool. Remove it from extends."
-}
