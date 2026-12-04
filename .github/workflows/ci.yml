@@ -31,7 +31,7 @@ jobs:
       - name: Run hooks
         uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
         with:
-          prek-version: 'v0.5.12'
+          prek-version: 'v0.6.0'
 
   # Calls the local copy so hook-fix-selftest.yml tests the commit under
   # review.
