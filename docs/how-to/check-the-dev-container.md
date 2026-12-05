@@ -12,8 +12,9 @@ that installs its tools with `mise` and runs its hooks with `prek`.
 ## Call the workflow
 
 Add a job to a workflow triggered by `pull_request:` with no `paths:`
-filter. A pull request that the filter skips reports no check, and a
-ruleset that requires the check then blocks it.
+filter. A `paths:` filter skips some pull requests. A skipped pull
+request reports no check, so a ruleset that requires the check blocks
+it.
 
 Replace `SHA` with a commit on `main`, and keep the `# main` comment:
 Renovate updates the pin only through it.
