@@ -13,9 +13,10 @@ that installs its tools with `mise` and runs its hooks with `prek`.
 
 Add a job to a workflow triggered by `pull_request:` with no `paths:`
 filter. A pull request that the filter skips reports no check, and a
-ruleset that requires the check then blocks it. Replace `SHA` with a
-commit on `main`, and keep the `# main` comment: Renovate updates the
-pin only through it.
+ruleset that requires the check then blocks it.
+
+Replace `SHA` with a commit on `main`, and keep the `# main` comment:
+Renovate updates the pin only through it.
 
 ```yaml
 jobs:
@@ -30,18 +31,15 @@ jobs:
         claude --version
 ```
 
+List one command per dev container feature in `commands`, since the
+other checks never call most features. The input is optional.
+
 The workflow reads no secrets and needs only `contents: read`, so a
 repository under any account can call it.
 
 To require the check, add the context `Check the dev container /
 Smoke-test the dev container` to the repository's ruleset. The context
 starts with the calling job's `name`.
-
-## Inputs
-
-- `commands`: optional. Commands to run in the container, one per
-  line, each checking that a dev container feature works. Name one for
-  each feature, since the other checks never call most features.
 
 ## What the check runs
 
