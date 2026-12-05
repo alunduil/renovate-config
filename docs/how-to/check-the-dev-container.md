@@ -4,7 +4,7 @@ A dev container can build and still fail its user: a tool missing from
 `mise`, a hook shim calling a runner the container lacks, or a feature
 that installs but doesn't run. `check-devcontainer.yml` builds the
 repository's `.devcontainer/devcontainer.json` on each pull request and
-checks each of these inside it.
+checks for each of these inside the running container.
 
 This guide is for maintainers of a repository with a dev container
 that installs its tools with `mise` and runs its hooks with `prek`.
