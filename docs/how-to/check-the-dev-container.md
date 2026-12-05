@@ -35,7 +35,8 @@ List one command per dev container feature in `commands`, since the
 other checks never call most features. The input is optional.
 
 The workflow reads no secrets and needs only `contents: read`, so a
-repository under any account can call it.
+repository under another account can call it if that account's Actions
+policy allows workflows from other owners.
 
 To require the check, add the context `Check the dev container /
 Smoke-test the dev container` to the repository's ruleset. The context
@@ -59,7 +60,8 @@ each check that broke, with its output.
 
 ## Known limits
 
-- The build pulls images and features anonymously, so it can hit
-  GitHub's rate limit for unauthenticated container registry pulls.
+- The build pulls images and features anonymously, so it can hit a
+  registry's rate limit for anonymous pulls, such as Docker Hub's or
+  GitHub's.
 - The check builds only `.devcontainer/devcontainer.json`, not other
   configurations under `.devcontainer/`.
