@@ -12,9 +12,10 @@ that installs its tools with `mise` and runs its hooks with `prek`.
 ## Call the workflow
 
 Add a job to a workflow triggered by `pull_request:` with no `paths:`
-filter. A pull request the filter skips reports no check, so a ruleset
-can't require it. Replace `SHA` with a commit on `main`, and keep the
-`# main` comment: Renovate updates the pin only through it.
+filter. A pull request that the filter skips reports no check, and a
+ruleset that requires the check then blocks it. Replace `SHA` with a
+commit on `main`, and keep the `# main` comment: Renovate updates the
+pin only through it.
 
 ```yaml
 jobs:
@@ -29,8 +30,8 @@ jobs:
         claude --version
 ```
 
-The job needs only `contents: read`. Pass no secrets, so a repository
-under any account can call it.
+The workflow reads no secrets and needs only `contents: read`, so a
+repository under any account can call it.
 
 To require the check, add the context `Check the dev container /
 Smoke-test the dev container` to the repository's ruleset. The context
@@ -38,14 +39,14 @@ starts with the calling job's `name`.
 
 ## Inputs
 
-- `commands`: optional. One command per line, each run in the container
-  to check that a dev container feature works. Name one command for
+- `commands`: optional. Commands to run in the container, one per
+  line, each checking that a dev container feature works. Name one for
   each feature, since the other checks never call most features.
 
 ## What the check runs
 
-The workflow starts the container with the dev container CLI, then runs
-each check as its own step:
+The workflow builds and starts the container, then runs these checks
+inside it:
 
 1. `mise ls --missing` prints nothing.
 2. `prek run --all-files` passes.
@@ -56,7 +57,7 @@ each check as its own step:
 4. Each command in `commands` exits zero.
 
 Every check runs even when an earlier one fails, so a red run names
-each step that broke, with its output.
+each check that broke, with its output.
 
 ## Known limits
 

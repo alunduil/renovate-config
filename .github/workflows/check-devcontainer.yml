@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Alex Brandt <alunduil@gmail.com>
 # SPDX-License-Identifier: MIT
 ---
-# Each check is its own step and runs even when an earlier one fails, so a
-# failed run names every check that broke.
+# Each check runs even after an earlier one fails, so a red run names every
+# check that broke.
 #
-# The job never skips, so a ruleset can require it on every pull request.
+# A ruleset that requires the job needs a result on every pull request, so the
+# job has no condition.
 name: Check the dev container
 
 on:
@@ -12,8 +13,8 @@ on:
     inputs:
       commands:
         description: >-
-          Commands, one per line, run in the container to check that each
-          feature works, such as `claude --version`.
+          Commands to run in the container, one per line, each checking that
+          a feature works, such as `claude --version`.
         type: string
         default: ''
 
@@ -57,8 +58,8 @@ jobs:
         if: ${{ !cancelled() && steps.up.outcome == 'success' }}
         run: devcontainer exec --workspace-folder . prek run --all-files --show-diff-on-failure
 
-      # Hooks the container's setup installed are tested as they are, since a
-      # shim calling a runner the container lacks breaks every commit.
+      # Use any hooks the container's setup installed: a shim that calls a
+      # runner the container lacks breaks every commit.
       - name: Commit with the repository's hooks
         if: ${{ !cancelled() && steps.up.outcome == 'success' }}
         run: |
