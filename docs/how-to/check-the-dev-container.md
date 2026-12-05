@@ -1,0 +1,66 @@
+# Check the dev container
+
+A dev container can build and still fail its user: a tool missing from
+`mise`, a hook shim calling a runner the container lacks, or a feature
+that installs but doesn't run. `check-devcontainer.yml` builds the
+repository's `.devcontainer/devcontainer.json` on each pull request and
+checks each of these inside it.
+
+This guide is for maintainers of a repository with a dev container
+that installs its tools with `mise` and runs its hooks with `prek`.
+
+## Call the workflow
+
+Add a job to a workflow triggered by `pull_request:` with no `paths:`
+filter. A pull request the filter skips reports no check, so a ruleset
+can't require it. Replace `SHA` with a commit on `main`, and keep the
+`# main` comment: Renovate updates the pin only through it.
+
+```yaml
+jobs:
+  check-devcontainer:
+    name: Check the dev container
+    uses: alunduil/renovate-config/.github/workflows/check-devcontainer.yml@SHA # main
+    permissions:
+      contents: read
+    with:
+      commands: |
+        node --version
+        claude --version
+```
+
+The job needs only `contents: read`. Pass no secrets, so a repository
+under any account can call it.
+
+To require the check, add the context `Check the dev container /
+Smoke-test the dev container` to the repository's ruleset. The context
+starts with the calling job's `name`.
+
+## Inputs
+
+- `commands`: optional. One command per line, each run in the container
+  to check that a dev container feature works. Name one command for
+  each feature, since the other checks never call most features.
+
+## What the check runs
+
+The workflow starts the container with the dev container CLI, then runs
+each check as its own step:
+
+1. `mise ls --missing` prints nothing.
+2. `prek run --all-files` passes.
+3. A commit on a scratch branch succeeds with the repository's hooks.
+   If the container's setup, such as `postCreateCommand`, installs a
+   pre-commit hook, the commit uses that hook. Otherwise the check runs
+   `prek install` for the `pre-commit` and `commit-msg` hooks.
+4. Each command in `commands` exits zero.
+
+Every check runs even when an earlier one fails, so a red run names
+each step that broke, with its output.
+
+## Known limits
+
+- The build pulls images and features anonymously, so it can hit
+  GitHub's rate limit for unauthenticated container registry pulls.
+- The check builds only `.devcontainer/devcontainer.json`, not other
+  configurations under `.devcontainer/`.

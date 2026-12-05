@@ -223,6 +223,13 @@ requests. Another holds any commit Renovate didn't make, hook fixes
 included, until the repository owner approves. See [Fix hooks on
 Renovate branches](docs/how-to/fix-hooks-on-renovate-branches.md).
 
+## Check the dev container
+
+A reusable workflow builds a repository's dev container on each pull
+request and checks its tools, hooks, and features inside it. A ruleset
+can require it, since it reports on every pull request. See [Check the
+dev container](docs/how-to/check-the-dev-container.md).
+
 ## Contributions
 
 This preset follows the needs of alunduil's repositories and isn't
