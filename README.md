@@ -226,7 +226,8 @@ Renovate branches](docs/how-to/fix-hooks-on-renovate-branches.md).
 ## Check the dev container
 
 A reusable workflow builds a repository's dev container on each pull
-request and checks its tools, hooks, and features inside it. When the
+request and checks the container's tools, hooks, and features from
+inside it. When the
 calling workflow has no `paths:` filter, the check reports on every
 pull request, so a ruleset can require it. See [Check the dev
 container](docs/how-to/check-the-dev-container.md).
