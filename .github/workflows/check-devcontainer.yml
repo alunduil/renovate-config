@@ -1,0 +1,90 @@
+# SPDX-FileCopyrightText: 2026 Alex Brandt <alunduil@gmail.com>
+# SPDX-License-Identifier: MIT
+---
+# Each check runs even after an earlier one fails, so a red run names every
+# check that broke.
+#
+# A ruleset that requires the job needs a result on every pull request, so the
+# job has no condition.
+name: Check the dev container
+
+on:
+  workflow_call:
+    inputs:
+      commands:
+        description: >-
+          Commands to run in the container, one per line, each checking that
+          a feature works, such as `claude --version`.
+        type: string
+        default: ''
+
+env:
+  # renovate: datasource=npm depName=@devcontainers/cli
+  DEVCONTAINER_CLI_VERSION: '0.91.0'
+
+jobs:
+  smoke-test:
+    name: Smoke-test the dev container
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the dev container CLI
+        run: npm install --global "@devcontainers/cli@${DEVCONTAINER_CLI_VERSION}"
+
+      - name: Build and start the dev container
+        id: up
+        run: devcontainer up --workspace-folder .
+
+      - name: Check that mise installed every tool
+        if: ${{ !cancelled() && steps.up.outcome == 'success' }}
+        run: |
+          devcontainer exec --workspace-folder . bash -s <<'EOF'
+          missing="$(mise ls --missing)" || exit 1
+          if [ -n "${missing}" ]; then
+            echo "${missing}"
+            exit 1
+          fi
+          EOF
+
+      - name: Run the hooks on every file
+        if: ${{ !cancelled() && steps.up.outcome == 'success' }}
+        run: devcontainer exec --workspace-folder . prek run --all-files --show-diff-on-failure
+
+      # Use any hooks the container's setup installed: a shim that calls a
+      # runner the container lacks breaks every commit.
+      - name: Commit with the repository's hooks
+        if: ${{ !cancelled() && steps.up.outcome == 'success' }}
+        run: |
+          devcontainer exec --workspace-folder . bash -s <<'EOF'
+          set -e
+          if [ ! -e "$(git rev-parse --git-path hooks/pre-commit)" ]; then
+            prek install --hook-type pre-commit --hook-type commit-msg
+          fi
+          git switch --create devcontainer-smoke-test
+          git -c user.name="Dev container smoke test" -c user.email=smoke-test@invalid \
+            commit --allow-empty --message "chore: smoke-test the dev container"
+          EOF
+
+      - name: Run each feature's command
+        if: ${{ !cancelled() && steps.up.outcome == 'success' && inputs.commands != '' }}
+        env:
+          COMMANDS: ${{ inputs.commands }}
+        run: |
+          status=0
+          while IFS= read -r command; do
+            [ -n "${command}" ] || continue
+            echo "\$ ${command}"
+            if ! devcontainer exec --workspace-folder . bash -c "${command}" < /dev/null; then
+              echo "::error::Failed in the dev container: ${command}"
+              status=1
+            fi
+          done <<< "${COMMANDS}"
+          exit "${status}"
