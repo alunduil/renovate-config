@@ -64,5 +64,12 @@ each check that broke, with its output.
 - The build pulls images and features anonymously, so it can hit a
   registry's rate limit for anonymous pulls, such as Docker Hub's or
   GitHub's.
+- Features built on nanolayer's `gh-release` installer, such as
+  devcontainers-extra's `mise`, call the GitHub API without a token
+  while they install, so GitHub's anonymous rate limit can fail the
+  build. [alunduil-infrastructure#1146][install-route] tracks changing
+  that install route.
 - The check builds only `.devcontainer/devcontainer.json`, not other
   configurations under `.devcontainer/`.
+
+[install-route]: https://github.com/alunduil/alunduil-infrastructure/issues/1146
