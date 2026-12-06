@@ -1,11 +1,28 @@
 # SPDX-FileCopyrightText: 2026 Alex Brandt <alunduil@gmail.com>
 # SPDX-License-Identifier: MIT
 ---
+# Builds the caller's .devcontainer/devcontainer.json and checks its tools,
+# hooks, and features from inside the running container. The container must
+# provide mise and prek. Other configurations under .devcontainer/ aren't
+# built.
+#
+# A ruleset that requires this check needs a result on every pull request. Call
+# it from a workflow triggered by `pull_request:` with no `paths:` filter, and
+# keep this job unconditional. Grant `contents: read`; the workflow reads no
+# secrets.
+#
+# Pin the call as `@SHA # main`: Renovate updates the pin only through the
+# comment. The required context is `<caller job name> / Smoke-test the dev
+# container`.
+#
 # Each check runs even after an earlier one fails, so a red run names every
 # check that broke.
 #
-# A ruleset that requires the job needs a result on every pull request, so the
-# job has no condition.
+# Anonymous rate limits can fail the build. Registries limit anonymous pulls,
+# and features built on nanolayer's gh-release installer, such as
+# devcontainers-extra's mise, call the GitHub API without a token.
+# https://github.com/alunduil/alunduil-infrastructure/issues/1146 tracks fixing
+# the install route.
 name: Check the dev container
 
 on:
@@ -14,7 +31,8 @@ on:
       commands:
         description: >-
           Commands to run in the container, one per line, each checking that
-          a feature works, such as `claude --version`.
+          a feature works, such as `claude --version`. List one per feature:
+          the other checks never call most features.
         type: string
         default: ''
 
