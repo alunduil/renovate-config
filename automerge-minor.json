@@ -9,6 +9,11 @@
   "digest": { "automerge": true },
   "packageRules": [
     {
+      "description": "Renovate holds an update for review when a merged PR had the same title, as when a version reappears in a new workflow file. Always recreating skips that check. A PR closed unmerged then comes back, so drop a version with a package rule",
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "recreateWhen": "always"
+    },
+    {
       "description": "A breaking change, such as a semver 0.x minor, can pass every check and still break behaviour no test covers. Hooks and actions are exempt because they only change CI",
       "matchManagers": ["!github-actions", "!pre-commit"],
       "matchIsBreaking": true,

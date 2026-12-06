@@ -59,6 +59,19 @@ extending both:
 Listed last, `automerge-minor` holds workflow majors for review,
 because Renovate marks every major as breaking.
 
+An update these presets merge keeps automerge when a merged PR had
+the same title. A version can return that way when a new workflow file
+pins an older release. By default, Renovate holds such a PR for
+review. This has two costs:
+
+- Closing a minor, patch, pin, or digest PR unmerged doesn't stop it,
+  even one held for review. With `automerge-workflow-majors`, the same
+  holds for its majors. Renovate opens the PR again on its next run.
+  To skip a version, add a package rule with `allowedVersions` or
+  `enabled: false` to the repository's `renovate.json`.
+- An update that was merged and then reverted merges again once checks
+  pass. Block the version with a package rule when reverting.
+
 The three-day release-age wait defends against a tampered release.
 Review or a CI run comes too late to catch one. Hold an update for
 review only where it can break something no required check sees.

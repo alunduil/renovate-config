@@ -3,10 +3,11 @@
   "description": "Opt-in automerge for major updates that only change CI.",
   "packageRules": [
     {
-      "description": "These updates only change CI, and the PR's own checks run the new runner, action, or hook",
+      "description": "These updates only change CI, and the PR's own checks run the new runner, action, or hook. Always recreating keeps automerge when a major reappears in a new file, and brings back a PR closed unmerged",
       "matchManagers": ["github-actions", "pre-commit"],
       "matchUpdateTypes": ["major"],
-      "automerge": true
+      "automerge": true,
+      "recreateWhen": "always"
     }
   ]
 }
