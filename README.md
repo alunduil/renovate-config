@@ -225,7 +225,7 @@ Renovate branches](docs/how-to/fix-hooks-on-renovate-branches.md).
 
 ## Check the dev container
 
-[`check-devcontainer.yml`](.github/workflows/check-devcontainer.yml)
+[`check-the-dev-container.yml`](.github/workflows/check-the-dev-container.yml)
 builds a calling repository's dev container and checks the container's
 tools, hooks, and features from inside it. Its header comment says how
 to call it.

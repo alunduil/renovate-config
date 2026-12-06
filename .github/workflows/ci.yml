@@ -54,7 +54,7 @@ jobs:
   # Calls the local copy so the run tests the commit under review.
   check-devcontainer:
     name: Check the dev container
-    uses: ./.github/workflows/check-devcontainer.yml
+    uses: ./.github/workflows/check-the-dev-container.yml
     permissions:
       contents: read
     with:
