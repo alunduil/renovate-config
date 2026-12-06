@@ -226,9 +226,9 @@ Renovate branches](docs/how-to/fix-hooks-on-renovate-branches.md).
 ## Check the dev container
 
 [`check-devcontainer.yml`](.github/workflows/check-devcontainer.yml)
-builds a repository's dev container on each pull request and checks the
-container's tools, hooks, and features from inside it. Its header
-comment says how to call it.
+builds a calling repository's dev container and checks the container's
+tools, hooks, and features from inside it. Its header comment says how
+to call it.
 
 ## Contributions
 
