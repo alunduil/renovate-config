@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Alex Brandt <alunduil@gmail.com>
 # SPDX-License-Identifier: MIT
 ---
-# Builds the caller's .devcontainer/devcontainer.json and checks its tools,
-# hooks, and features from inside the running container. The container must
+# Builds the caller's .devcontainer/devcontainer.json and checks the
+# container's tools, hooks, and features from inside it. The container must
 # provide mise and prek. Other configurations under .devcontainer/ aren't
 # built.
 #
