@@ -6,20 +6,19 @@
 # provide mise and prek. Other configurations under .devcontainer/ aren't
 # built.
 #
-# A ruleset that requires this check needs a result on every pull request. Call
-# it from a workflow triggered by `pull_request:` with no `paths:` filter, and
-# keep this job unconditional. Grant `contents: read`; the workflow reads no
-# secrets.
+# A ruleset that requires this check needs a result on every pull request.
+# Call it from a workflow triggered by `pull_request:` with no `paths:` filter,
+# and add no `if:` to the calling job. The required context is
+# `<caller job name> / Smoke-test the dev container`.
 #
-# Pin the call as `@SHA # main`: Renovate updates the pin only through the
-# comment. The required context is `<caller job name> / Smoke-test the dev
-# container`.
+# Pin the call as `@SHA # main`: Renovate reads the branch to track from the
+# comment. Grant `contents: read`; the workflow reads no secrets.
 #
 # Each check runs even after an earlier one fails, so a red run names every
 # check that broke.
 #
-# Anonymous rate limits can fail the build. Registries limit anonymous pulls,
-# and features built on nanolayer's gh-release installer, such as
+# Anonymous rate limits can fail the build. Registries limit anonymous image
+# pulls. Features built on nanolayer's gh-release installer, such as
 # devcontainers-extra's mise, call the GitHub API without a token.
 # https://github.com/alunduil/alunduil-infrastructure/issues/1146 tracks fixing
 # the install route.
@@ -76,8 +75,8 @@ jobs:
         if: ${{ !cancelled() && steps.up.outcome == 'success' }}
         run: devcontainer exec --workspace-folder . prek run --all-files --show-diff-on-failure
 
-      # Use any hooks the container's setup installed: a shim that calls a
-      # runner the container lacks breaks every commit.
+      # Keep any hook the container's setup installed, so the check catches a
+      # shim that calls a runner the container lacks.
       - name: Commit with the repository's hooks
         if: ${{ !cancelled() && steps.up.outcome == 'success' }}
         run: |
