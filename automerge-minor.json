@@ -9,7 +9,7 @@
   "digest": { "automerge": true },
   "packageRules": [
     {
-      "description": "An update whose title matches a merged PR, such as a version reappearing in a new workflow file, otherwise loses automerge. A PR closed unmerged then reopens, so skip a version with a package rule",
+      "description": "Keeps automerge on an update whose title matches a merged PR, such as a version reappearing in a new workflow file. A PR closed unmerged reopens, so skip a version with a package rule",
       "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
       "recreateWhen": "always"
     },

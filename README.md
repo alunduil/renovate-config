@@ -63,11 +63,11 @@ Renovate normally holds an update for review when a merged PR had the
 same title, such as when a new workflow file pins an older release.
 Both presets keep automerge on for these updates, at two costs:
 
-- A PR closed unmerged reopens on the next run. This covers minor,
-  patch, pin, and digest PRs, including those held for review, and
-  majors under `automerge-workflow-majors`. To skip a version, add a
-  package rule with `allowedVersions` or `enabled: false` to the
-  repository's `renovate.json`.
+- A PR closed unmerged reopens on the next run. This applies to minor,
+  patch, pin, and digest PRs, even those held for review. With
+  `automerge-workflow-majors`, it also applies to majors. To skip a
+  version, add a package rule with `allowedVersions` or
+  `enabled: false` to the repository's `renovate.json`.
 - A reverted update merges again once checks pass. Block the version
   with a package rule when reverting.
 
