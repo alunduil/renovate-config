@@ -9,6 +9,11 @@
   "digest": { "automerge": true },
   "packageRules": [
     {
+      "description": "Keeps automerge on an update whose title matches a merged PR, such as a version reappearing in a new workflow file. A PR closed unmerged reopens, so skip a version with a package rule",
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "recreateWhen": "always"
+    },
+    {
       "description": "A breaking change, such as a semver 0.x minor, can pass every check and still break behaviour no test covers. Hooks and actions are exempt because they only change CI",
       "matchManagers": ["!github-actions", "!pre-commit"],
       "matchIsBreaking": true,
