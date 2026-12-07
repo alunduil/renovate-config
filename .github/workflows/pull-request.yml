@@ -22,7 +22,7 @@
 # devcontainers-extra's mise, call the GitHub API without a token.
 # https://github.com/alunduil/alunduil-infrastructure/issues/1146 tracks fixing
 # the install route.
-name: Check the dev container
+name: Pull request
 
 on:
   workflow_call:
