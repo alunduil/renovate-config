@@ -67,9 +67,8 @@ These undated updates still merge:
   in other mise files, such as a dotfiles repository's host config,
   wait, since they run with the user's credentials.
 - `devDependencies`.
-- Releases from GitHub repositories in alunduil, dungeon-studio, or
-  qua-world. Hackage doesn't tell Renovate a package's repository, so
-  alunduil's own Hackage packages wait.
+- Releases from alunduil, dungeon-studio, or qua-world, including
+  alunduil's Hackage packages.
 
 Renovate normally holds an update for review when a merged PR had the
 same title, such as when a new workflow file pins an older release.
@@ -126,9 +125,10 @@ pass.
   wait until the tag's push date is three days old, and so do PRs
   that pin an image or action to a digest. Version pins and lock file
   maintenance carry no release date, so they skip the wait.
-- Digest updates to alunduil's own packages, such as a shared workflow
-  pinned to `# main`, skip the wait. A branch ref ages from its latest
-  commit, so a busy branch would never clear it.
+- Releases from alunduil, dungeon-studio, and qua-world skip the wait,
+  including digest updates to a shared workflow pinned to `# main`. A
+  branch ref ages from its latest commit, so a busy branch would never
+  clear it.
 - Updates without a release date skip the wait. These include
   Hackage releases, GHCR and MCR digests, and digests of Docker Hub
   images with more than about 1,000 tags, such as `node` and
