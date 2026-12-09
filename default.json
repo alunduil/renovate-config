@@ -36,10 +36,15 @@
       "minimumReleaseAge": null
     },
     {
-      "description": "Releases from alunduil's own organisations need no guard against a tampered upstream. A branch ref such as # main ages from its latest commit, so a busy branch would never clear the wait",
+      "description": "Releases from alunduil's own organisations need no guard against a tampered upstream",
       "matchSourceUrls": [
         "/^https://github\\.com/(alunduil|dungeon-studio|qua-world)//"
       ],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Renovate finds no source URL for a branch ref such as # main. The ref ages from its latest commit, so a busy branch would never clear the wait",
+      "matchPackageNames": ["alunduil/**", "dungeon-studio/**", "qua-world/**"],
       "minimumReleaseAge": null
     },
     {

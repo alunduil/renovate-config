@@ -45,6 +45,18 @@
         "/^https://github\\.com/(alunduil|dungeon-studio|qua-world)//"
       ],
       "automerge": true
+    },
+    {
+      "description": "Hackage gives no source URL, so alunduil's own packages are matched by name",
+      "matchDatasources": ["hackage"],
+      "matchPackageNames": [
+        "collection-json",
+        "network-arbitrary",
+        "network-uri-json",
+        "siren-json",
+        "templatise"
+      ],
+      "automerge": true
     }
   ]
 }
