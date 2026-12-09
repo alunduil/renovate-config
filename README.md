@@ -90,9 +90,8 @@ review only where it can break something no required check sees: set
 Extend the preset only when required checks on every PR run the
 pre-commit hooks and catch a broken dependency update. An action update
 in a workflow that PRs don't trigger, such as a deploy, stays untested
-until after merge.
-
-A tool in `mise.toml` that no required check runs merges untested.
+until after merge, and so does a tool in `mise.toml` that no required
+check runs.
 
 A repository that pins `prek` needs a required check that runs
 `prek run --all-files`, since only that check catches a broken update.
