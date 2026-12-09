@@ -36,9 +36,10 @@
       "minimumReleaseAge": null
     },
     {
-      "description": "alunduil's own packages need no guard against a re-pointed upstream tag. A branch ref such as # main ages from its latest commit, so a busy branch would never clear the wait",
-      "matchUpdateTypes": ["digest"],
-      "matchPackageNames": ["alunduil/**"],
+      "description": "Releases from alunduil's own organisations need no guard against a tampered upstream. A branch ref such as # main ages from its latest commit, so a busy branch would never clear the wait",
+      "matchSourceUrls": [
+        "/^https://github\\.com/(alunduil|dungeon-studio|qua-world)//"
+      ],
       "minimumReleaseAge": null
     },
     {
