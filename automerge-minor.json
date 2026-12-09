@@ -29,7 +29,7 @@
       "automerge": false
     },
     {
-      "description": "Tools in a repository's own mise.toml run only in the dev container and CI. A host config in another file runs its tools with the user's credentials, so its undated updates wait",
+      "description": "Tools in a repository's own mise.toml run only in the dev container and CI, where the PR's checks test them",
       "matchManagers": ["mise"],
       "matchFileNames": ["mise.toml", ".mise/**"],
       "automerge": true

@@ -63,9 +63,8 @@ waits for review. The three-day release-age wait can't apply to it.
 These undated updates still merge:
 
 - Pre-commit hooks and GitHub Actions, which only change CI.
-- Tools in the repository's own `mise.toml` or `.mise/`. Undated tools
-  in other mise files, such as a dotfiles repository's host config,
-  wait, since they run with the user's credentials.
+- Tools in the repository's own `mise.toml` or `.mise/`, but not other
+  mise files, such as a dotfiles repository's host config.
 - `devDependencies`.
 - Releases from alunduil, dungeon-studio, or qua-world, including
   alunduil's Hackage packages.
