@@ -120,8 +120,8 @@ pass.
 
 The preset also merges alunduil's own Hackage packages. Hackage gives
 no release date, so `automerge-minor` would otherwise hold them for
-review. List `haskell` after `automerge-minor` in `extends`,
-because the later preset wins.
+review. List `haskell` after `automerge-minor` in `extends`, because
+the later preset wins.
 
 ## What changes for a consuming repository
 
