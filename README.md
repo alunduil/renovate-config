@@ -65,9 +65,9 @@ These undated updates still merge:
 - Pre-commit hooks and GitHub Actions, which only change CI.
 - Tools in the repository's own `mise.toml` or `.mise/`, but not other
   mise files, such as a dotfiles repository's host config.
-- `devDependencies`.
-- Releases from alunduil, dungeon-studio, or qua-world, including
-  alunduil's Hackage packages.
+- Releases from alunduil, dungeon-studio, or qua-world. Hackage gives
+  no source to match, so alunduil's Hackage packages need the `haskell`
+  preset.
 
 Renovate normally holds an update for review when a merged PR had the
 same title, such as when a new workflow file pins an older release.
@@ -94,7 +94,7 @@ check runs.
 A repository that pins `prek` needs a required check that runs
 `prek run --all-files`, since only that check catches a broken update.
 
-## Update GHC in a Haskell library
+## Update a Haskell library
 
 Extend the `haskell` preset beside the default:
 
@@ -117,6 +117,11 @@ Updates stay within a series: `9.12.2` can become `9.12.4`, never
 
 Each update is a patch, so `automerge-minor` merges it once checks
 pass.
+
+The preset also merges alunduil's own Hackage packages. Hackage gives
+no release date, so `automerge-minor` would otherwise hold them for
+review. List `haskell` after `automerge-minor` in `extends`,
+because the later preset wins.
 
 ## What changes for a consuming repository
 
