@@ -40,89 +40,61 @@ resolve shared dependencies.
 
 ## Automerge updates
 
-Two opt-in presets merge updates once required checks pass. Extend
-either one only when the branch ruleset lets Renovate merge. Add them
-beside the default or `application` preset, keeping this order when
-extending both:
+The opt-in `automerge-minor` preset merges updates once required checks
+pass. Extend it only when the branch ruleset lets Renovate merge. Add it
+beside the default or `application` preset:
 
 ```json
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>alunduil/renovate-config",
-    "github>alunduil/renovate-config:automerge-minor",
-    "github>alunduil/renovate-config:automerge-workflow-majors"
+    "github>alunduil/renovate-config:automerge-minor"
   ]
 }
 ```
 
-Listed last, `automerge-minor` holds workflow majors for review,
-because Renovate marks every major as breaking.
+The preset merges every kind of update, majors and 0.x updates
+included. Remove `automerge-workflow-majors` from `extends`: it no
+longer does anything.
+
+A version update without a release date, such as a Hackage release,
+waits for review. The three-day release-age wait can't apply to it.
+These undated updates still merge:
+
+- Pre-commit hooks and GitHub Actions, which only change CI.
+- Tools in the repository's own `mise.toml` or `.mise/`, but not other
+  mise files, such as a dotfiles repository's host config.
+- Releases from alunduil, dungeon-studio, or qua-world. Hackage gives
+  no source to match, so alunduil's Hackage packages need the `haskell`
+  preset.
 
 Renovate normally holds an update for review when a merged PR had the
 same title, such as when a new workflow file pins an older release.
-Both presets keep automerge on for these updates, at two costs:
+The preset keeps automerge on for these updates, at two costs:
 
-- A PR closed unmerged reopens on the next run. This applies to minor,
-  patch, pin, and digest PRs, even those held for review. With
-  `automerge-workflow-majors`, it also applies to majors. To skip a
-  version, add a package rule with `allowedVersions` or
-  `enabled: false` to the repository's `renovate.json`.
+- A PR closed unmerged reopens on the next run, even one held for
+  review. To skip a version, add a package rule with `allowedVersions`
+  or `enabled: false` to the repository's `renovate.json`.
 - A reverted update merges again once checks pass. Block the version
   with a package rule when reverting.
 
 The three-day release-age wait defends against a tampered release.
 Review or a CI run comes too late to catch one. Hold an update for
-review only where it can break something no required check sees.
-
-### Minor updates
-
-The `automerge-minor` preset merges minor, patch, pin, and digest
-updates, and lock file maintenance. An update that the versioning
-scheme marks as breaking waits for review. Semver marks every 0.x
-update, patches included. A scheme without a breaking-change rule,
-such as `loose` or `regex`, marks only majors, so its 0.x minors
-merge.
-
-Three kinds of breaking update merge anyway:
-
-- 0.x minors and patches to pre-commit hooks and GitHub Actions, which
-  only change CI. Tools set by an action's inputs are excluded.
-- 0.x minors and patches to dev and CI tools, such as linters, in the
-  repository's own `mise.toml` or `.mise/`. Other mise files, such as
-  a dotfiles repository's host config, still wait, since their tools
-  run with the user's credentials.
-- 0.x minors and patches to `prek`, even when an action's
-  `prek-version` input sets it.
-
-Digest updates, such as a re-pointed upstream tag, merge once they
-clear the release-age wait.
+review only where it can break something no required check sees: set
+`automerge: false` for that dependency in the repository's
+`renovate.json`.
 
 Extend the preset only when required checks on every PR run the
 pre-commit hooks and catch a broken dependency update. An action update
 in a workflow that PRs don't trigger, such as a deploy, stays untested
-until after merge.
-
-A 0.x tool in `mise.toml` that no required check runs merges untested.
-To review its updates, set `automerge: false` for it in the
-repository's `renovate.json`.
+until after merge, and so does a tool in `mise.toml` that no required
+check runs.
 
 A repository that pins `prek` needs a required check that runs
 `prek run --all-files`, since only that check catches a broken update.
-Without one, set `automerge: false` for `prek` in the repository's
-`renovate.json`.
 
-### Workflow majors
-
-The `automerge-workflow-majors` preset merges major updates to runner
-images, GitHub Actions, and pre-commit hooks. Other majors still wait
-for review.
-
-Extend it only when a required check on every PR runs each workflow
-these updates touch. Otherwise a major in a workflow no PR runs, such
-as a deploy, first runs after merge, on the default branch.
-
-## Update GHC in a Haskell library
+## Update a Haskell library
 
 Extend the `haskell` preset beside the default:
 
@@ -146,21 +118,29 @@ Updates stay within a series: `9.12.2` can become `9.12.4`, never
 Each update is a patch, so `automerge-minor` merges it once checks
 pass.
 
+The preset also merges alunduil's own Hackage packages. Hackage gives
+no release date, so `automerge-minor` would otherwise hold them for
+review. List `haskell` after `automerge-minor` in `extends`, because
+the later preset wins.
+
 ## What changes for a consuming repository
 
 - Update PRs wait until a release is three days old. Digest updates
   wait until the tag's push date is three days old, and so do PRs
   that pin an image or action to a digest. Version pins and lock file
   maintenance carry no release date, so they skip the wait.
-- Digest updates to alunduil's own packages, such as a shared workflow
-  pinned to `# main`, skip the wait. A branch ref ages from its latest
-  commit, so a busy branch would never clear it.
-- Updates without a release date also skip the wait. These include
+- Releases from alunduil, dungeon-studio, and qua-world skip the wait,
+  including digest updates to a shared workflow pinned to `# main`. A
+  branch ref ages from its latest commit, so a busy branch would never
+  clear it.
+- Updates without a release date skip the wait. These include
   Hackage releases, GHCR and MCR digests, and digests of Docker Hub
   images with more than about 1,000 tags, such as `node` and
   `postgres`. Docker Hub lists only 1,000 tags to anonymous clients,
   so Renovate gets no dates for larger images. The Dependency
-  Dashboard lists this as a warning under Repository Problems.
+  Dashboard lists this as a warning under Repository Problems. Under
+  `automerge-minor`, an undated version update waits for review, while
+  an undated digest merges.
 - Automerge PRs merge once the branch ruleset's required checks pass,
   whatever other checks report. Keep automerge off in a repository
   without required checks.
