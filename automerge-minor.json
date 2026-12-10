@@ -35,26 +35,9 @@
       "automerge": true
     },
     {
-      "description": "Development dependencies run only in the PR's checks",
-      "matchDepTypes": ["devDependencies"],
-      "automerge": true
-    },
-    {
       "description": "Releases from alunduil's own organisations need no guard against a tampered upstream",
       "matchSourceUrls": [
         "/^https://github\\.com/(alunduil|dungeon-studio|qua-world)//"
-      ],
-      "automerge": true
-    },
-    {
-      "description": "Hackage gives no source URL, so alunduil's own packages are matched by name",
-      "matchDatasources": ["hackage"],
-      "matchPackageNames": [
-        "collection-json",
-        "network-arbitrary",
-        "network-uri-json",
-        "siren-json",
-        "templatise"
       ],
       "automerge": true
     }
