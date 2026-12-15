@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Alex Brandt <alunduil@gmail.com>
+# SPDX-License-Identifier: MIT
+---
+name: Dependency Dashboard
+
+# List every workflow that reports a required check: any can finish last.
+on:
+  workflow_run:
+    workflows: [CI, Hook-fix selftest, PR Title]
+    types: [completed]
+    branches: ['renovate/**']
+
+permissions: {}
+
+jobs:
+  request-renovate-run:
+    name: Request a Renovate run
+    uses: ./.github/workflows/request-renovate-run.yml
+    permissions:
+      checks: read
+      issues: write
+      pull-requests: read
+      statuses: read

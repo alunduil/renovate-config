@@ -1,0 +1,146 @@
+# SPDX-FileCopyrightText: 2026 Alex Brandt <alunduil@gmail.com>
+# SPDX-License-Identifier: MIT
+---
+# Renovate merges pull requests only during a run. Passing checks don't start
+# a run, but ticking the Dependency Dashboard's run-again box does.
+#
+# Callers must trigger on workflow_run, which supplies the branch and commit.
+name: Request a Renovate run
+
+on:
+  workflow_call:
+
+jobs:
+  request-run:
+    name: Tick the Dependency Dashboard's run-again box
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      checks: read
+      issues: write
+      pull-requests: read
+      statuses: read
+    concurrency:
+      # Concurrent runs could overwrite the dashboard with a stale body.
+      group: request-renovate-run
+      cancel-in-progress: false
+
+    steps:
+      - name: Tick the run-again box when required checks pass
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { head_branch: branch, head_sha: sha } = context.payload.workflow_run;
+            const AUTOMERGE_ENABLED = '**Automerge**: Enabled.';
+            const UNTICKED = '- [ ] <!-- manual job -->';
+            const TICKED = '- [x] <!-- manual job -->';
+            const PASSING_CONCLUSIONS = new Set(['success', 'neutral', 'skipped']);
+
+            const findPull = async () => {
+              const { data: pulls } = await github.rest.pulls.list({
+                ...context.repo,
+                head: `${owner}:${branch}`,
+                state: 'open',
+              });
+              return pulls.find((pull) => pull.head.sha === sha);
+            };
+
+            const requiredChecks = async (base) => {
+              const rules = await github.paginate(github.rest.repos.getBranchRules, {
+                ...context.repo,
+                branch: base,
+              });
+              return rules
+                .filter((rule) => rule.type === 'required_status_checks')
+                .flatMap((rule) => rule.parameters.required_status_checks)
+                .map((check) => check.context);
+            };
+
+            const passedCheckRuns = async () => {
+              const checkRuns = await github.paginate(github.rest.checks.listForRef, {
+                ...context.repo,
+                ref: sha,
+                filter: 'latest',
+              });
+              return checkRuns
+                .filter((check) => PASSING_CONCLUSIONS.has(check.conclusion))
+                .map((check) => check.name);
+            };
+
+            const passedStatuses = async () => {
+              const { data: combined } = await github.rest.repos.getCombinedStatusForRef({
+                ...context.repo,
+                ref: sha,
+              });
+              return combined.statuses
+                .filter((status) => status.state === 'success')
+                .map((status) => status.context);
+            };
+
+            const pendingChecks = async (base) => {
+              const required = await requiredChecks(base);
+              const passed = new Set([...(await passedCheckRuns()), ...(await passedStatuses())]);
+              return required.filter((name) => !passed.has(name));
+            };
+
+            const findDashboard = async () => {
+              const { data: found } = await github.rest.search.issuesAndPullRequests({
+                q: [
+                  `repo:${owner}/${repo}`,
+                  'is:issue',
+                  'is:open',
+                  'in:title "Dependency Dashboard"',
+                  'author:app/renovate',
+                ].join(' '),
+              });
+              const number = found.items[0]?.number;
+              if (!number) return undefined;
+
+              const { data: dashboard } = await github.rest.issues.get({
+                ...context.repo,
+                issue_number: number,
+              });
+              return dashboard;
+            };
+
+            const tickRunAgain = async (dashboard) => {
+              await github.rest.issues.update({
+                ...context.repo,
+                issue_number: dashboard.number,
+                body: dashboard.body.replace(UNTICKED, TICKED),
+              });
+            };
+
+            const pull = await findPull();
+            if (!pull) {
+              core.info(`No open pull request has head ${sha}.`);
+              return;
+            }
+            if (!pull.body?.includes(AUTOMERGE_ENABLED)) {
+              core.info(`#${pull.number} doesn't have automerge enabled.`);
+              return;
+            }
+
+            const pending = await pendingChecks(pull.base.ref);
+            if (pending.length > 0) {
+              core.info(`#${pull.number} still needs these checks to pass: ${pending.join(', ')}.`);
+              return;
+            }
+
+            const dashboard = await findDashboard();
+            if (!dashboard) {
+              core.warning('No open Renovate Dependency Dashboard issue found.');
+              return;
+            }
+            if (!dashboard.body?.includes(UNTICKED)) {
+              core.info(`#${dashboard.number} has no unticked run-again box.`);
+              return;
+            }
+
+            await tickRunAgain(dashboard);
+            core.notice(
+              `Ticked the run-again box on #${dashboard.number} ` +
+                `because #${pull.number} passed its required checks.`,
+            );
