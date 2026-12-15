@@ -107,6 +107,14 @@ jobs:
               return dashboard;
             };
 
+            const tickRunAgain = async (dashboard) => {
+              await github.rest.issues.update({
+                ...context.repo,
+                issue_number: dashboard.number,
+                body: dashboard.body.replace(UNTICKED, TICKED),
+              });
+            };
+
             const pull = await findPull();
             if (!pull) {
               core.info(`No open pull request has head ${sha}.`);
@@ -133,11 +141,7 @@ jobs:
               return;
             }
 
-            await github.rest.issues.update({
-              ...context.repo,
-              issue_number: dashboard.number,
-              body: dashboard.body.replace(UNTICKED, TICKED),
-            });
+            await tickRunAgain(dashboard);
             core.notice(
               `#${pull.number} passed its required checks; ` +
                 `ticked the run-again box on #${dashboard.number}.`,
