@@ -217,9 +217,9 @@ Renovate branches](docs/how-to/fix-hooks-on-renovate-branches.md).
 
 ## Merge Renovate pull requests when checks pass
 
-Renovate merges only during a run, so a green pull request can wait
-hours for the next one. A reusable workflow requests a run as soon as
-the required checks pass. See [Merge Renovate pull requests when checks
+Renovate merges PRs only during its runs, which can be hours apart. A
+reusable workflow requests a run once a PR's required checks pass. See
+[Merge Renovate pull requests when checks
 pass](docs/how-to/merge-renovate-pull-requests-when-checks-pass.md).
 
 ## Contributions

@@ -1,20 +1,18 @@
 # Merge Renovate pull requests when checks pass
 
-Renovate merges a green pull request only during a run, and passing
-checks don't start one. `request-renovate-run.yml` requests a run by
-ticking the Dependency Dashboard's run-again box once a pull request's
-required checks pass.
+Renovate merges pull requests only during its runs, which can be hours
+apart. `request-renovate-run.yml` requests a run when a pull request
+passes its required checks.
 
 This guide is for maintainers of a repository in `alunduil`,
-`dungeon-studio` or `qua-world`.
+`dungeon-studio` or `qua-world`. It assumes Renovate already automerges
+updates there.
 
 ## Before you start
 
-- Renovate automerges updates in the repository.
 - The repository has an open Dependency Dashboard issue.
 - A ruleset on the default branch lists the required checks. The
-  workflow doesn't read classic branch protection. With no required
-  checks in a ruleset, every successful run requests a Renovate run.
+  workflow ignores classic branch protection.
 
 ## Find the check workflows
 
@@ -26,20 +24,16 @@ gh api repos/OWNER/REPO/rules/branches/BRANCH \
     | .parameters.required_status_checks[].context'
 ```
 
-Note the `name:` of each workflow that reports one of them. Any of them
-can finish last. If the last one is missing from the caller, the pull
-request waits for Renovate's schedule.
+Note the `name:` of every workflow that reports one of these checks.
 
 ## Call the workflow
 
-Add `.github/workflows/dependency-dashboard.yml`. Replace the
-`workflows:` list with the names you noted, and `SHA` with a commit on
-`main`. Keep the `# main` comment: Renovate updates the pin only through
-it.
+Add `.github/workflows/dependency-dashboard.yml`:
 
 ```yaml
 name: Dependency Dashboard
 
+# List every workflow that reports a required check: any can finish last.
 on:
   workflow_run:
     workflows: [CI, PR Title]
@@ -59,27 +53,26 @@ jobs:
       statuses: read
 ```
 
-Pass no secrets.
+Replace the `workflows:` list with the names you noted, and `SHA` with a
+commit on `main`. Keep the `# main` comment: Renovate updates the pin
+only through it.
 
 If the repository runs zizmor, add `dependency-dashboard.yml` to the
-`dangerous-triggers` ignore list in its zizmor configuration. The
-workflow checks out no code, and it only compares the pull request body
-against a fixed string.
+`dangerous-triggers` ignore list in its configuration. The trigger is
+safe here because the workflow never runs code from the pull request.
 
 ## Check that it works
 
-`workflow_run` uses the copy of the caller on the default branch, so the
-pull request that adds it can't test it. After merging, open the
-`Dependency Dashboard` workflow in the Actions tab. When a Renovate pull
-request passes its last required check, the run's notice names the pull
-request and the dashboard it ticked.
+Merge the caller first: GitHub runs `workflow_run` workflows only from
+the default branch. After a Renovate pull request passes its required
+checks, open the latest `Dependency Dashboard` run in the Actions tab.
+Its log says whether it ticked the dashboard's run-again box, and if
+not, why.
 
-A run that ticks nothing logs the reason, such as a required check that
-hasn't passed or a pull request without automerge.
+## Pull requests that still wait
 
-Two kinds of pull request still wait for Renovate's schedule:
+A green pull request waits for Renovate's next scheduled run when:
 
-- One where the last check workflow fails, even if the job that failed
-  isn't required.
-- One where a required status from outside GitHub Actions, such as
-  Codecov's, arrives after the last check workflow finishes.
+- A job that isn't required fails in the last check workflow to finish.
+- Another service, such as Codecov, reports a required status after the
+  last check workflow finishes.

@@ -3,7 +3,7 @@
 ---
 name: Dependency Dashboard
 
-# Any of these can finish last on a commit, so each one triggers the request.
+# List every workflow that reports a required check: any can finish last.
 on:
   workflow_run:
     workflows: [CI, Hook-fix selftest, PR Title]

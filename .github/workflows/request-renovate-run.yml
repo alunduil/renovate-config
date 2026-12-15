@@ -1,12 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Alex Brandt <alunduil@gmail.com>
 # SPDX-License-Identifier: MIT
 ---
-# Renovate merges a green pull request only during a Renovate run. Passing
-# checks don't start a run, so a green pull request waits for the schedule.
-# Ticking the Dependency Dashboard's run-again box requests a run.
+# Renovate merges pull requests only during a run. Passing checks don't start
+# a run, but ticking the Dependency Dashboard's run-again box does.
 #
-# Call this from a workflow_run trigger: it reads the finished run's branch
-# and commit from the caller's event.
+# Callers must trigger on workflow_run, which supplies the branch and commit.
 name: Request a Renovate run
 
 on:
@@ -24,7 +22,7 @@ jobs:
       pull-requests: read
       statuses: read
     concurrency:
-      # Concurrent runs could each write back a stale dashboard body.
+      # Concurrent runs could overwrite the dashboard with a stale body.
       group: request-renovate-run
       cancel-in-progress: false
 
@@ -127,7 +125,7 @@ jobs:
 
             const pending = await pendingChecks(pull.base.ref);
             if (pending.length > 0) {
-              core.info(`#${pull.number} hasn't passed: ${pending.join(', ')}.`);
+              core.info(`#${pull.number} still needs these checks to pass: ${pending.join(', ')}.`);
               return;
             }
 
@@ -137,12 +135,12 @@ jobs:
               return;
             }
             if (!dashboard.body?.includes(UNTICKED)) {
-              core.info(`The run-again box on #${dashboard.number} is already ticked.`);
+              core.info(`#${dashboard.number} has no unticked run-again box.`);
               return;
             }
 
             await tickRunAgain(dashboard);
             core.notice(
-              `#${pull.number} passed its required checks; ` +
-                `ticked the run-again box on #${dashboard.number}.`,
+              `Ticked the run-again box on #${dashboard.number} ` +
+                `because #${pull.number} passed its required checks.`,
             );
