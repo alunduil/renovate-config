@@ -42,8 +42,7 @@ jobs:
 
             const findPull = async () => {
               const { data: pulls } = await github.rest.pulls.list({
-                owner,
-                repo,
+                ...context.repo,
                 head: `${owner}:${branch}`,
                 state: 'open',
               });
@@ -52,8 +51,7 @@ jobs:
 
             const requiredChecks = async (base) => {
               const rules = await github.paginate(github.rest.repos.getBranchRules, {
-                owner,
-                repo,
+                ...context.repo,
                 branch: base,
               });
               return rules
@@ -64,14 +62,12 @@ jobs:
 
             const passedChecks = async () => {
               const checkRuns = await github.paginate(github.rest.checks.listForRef, {
-                owner,
-                repo,
+                ...context.repo,
                 ref: sha,
                 filter: 'latest',
               });
               const { data: combined } = await github.rest.repos.getCombinedStatusForRef({
-                owner,
-                repo,
+                ...context.repo,
                 ref: sha,
               });
               return new Set([
@@ -98,8 +94,7 @@ jobs:
               if (!number) return undefined;
 
               const { data: dashboard } = await github.rest.issues.get({
-                owner,
-                repo,
+                ...context.repo,
                 issue_number: number,
               });
               return dashboard;
@@ -134,8 +129,7 @@ jobs:
             }
 
             await github.rest.issues.update({
-              owner,
-              repo,
+              ...context.repo,
               issue_number: dashboard.number,
               body: dashboard.body.replace(UNTICKED, TICKED),
             });
