@@ -60,24 +60,31 @@ jobs:
                 .map((check) => check.context);
             };
 
-            const passedChecks = async () => {
+            const passedCheckRuns = async () => {
               const checkRuns = await github.paginate(github.rest.checks.listForRef, {
                 ...context.repo,
                 ref: sha,
                 filter: 'latest',
               });
+              return checkRuns
+                .filter((check) => PASSING_CONCLUSIONS.has(check.conclusion))
+                .map((check) => check.name);
+            };
+
+            const passedStatuses = async () => {
               const { data: combined } = await github.rest.repos.getCombinedStatusForRef({
                 ...context.repo,
                 ref: sha,
               });
-              return new Set([
-                ...checkRuns
-                  .filter((check) => PASSING_CONCLUSIONS.has(check.conclusion))
-                  .map((check) => check.name),
-                ...combined.statuses
-                  .filter((status) => status.state === 'success')
-                  .map((status) => status.context),
-              ]);
+              return combined.statuses
+                .filter((status) => status.state === 'success')
+                .map((status) => status.context);
+            };
+
+            const pendingChecks = async (base) => {
+              const required = await requiredChecks(base);
+              const passed = new Set([...(await passedCheckRuns()), ...(await passedStatuses())]);
+              return required.filter((name) => !passed.has(name));
             };
 
             const findDashboard = async () => {
@@ -110,9 +117,7 @@ jobs:
               return;
             }
 
-            const required = await requiredChecks(pull.base.ref);
-            const passed = await passedChecks();
-            const pending = required.filter((name) => !passed.has(name));
+            const pending = await pendingChecks(pull.base.ref);
             if (pending.length > 0) {
               core.info(`#${pull.number} hasn't passed: ${pending.join(', ')}.`);
               return;
