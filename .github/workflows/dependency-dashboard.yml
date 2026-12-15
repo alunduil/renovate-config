@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Alex Brandt <alunduil@gmail.com>
+# SPDX-License-Identifier: MIT
+---
+name: Dependency Dashboard
+
+# Any of these can finish last on a commit, so each one triggers the request.
+on:
+  workflow_run:
+    workflows: [CI, Hook-fix selftest, PR Title]
+    types: [completed]
+    branches: ['renovate/**']
+
+permissions: {}
+
+jobs:
+  request-renovate-run:
+    name: Request a Renovate run
+    uses: ./.github/workflows/request-renovate-run.yml
+    permissions:
+      checks: read
+      issues: write
+      pull-requests: read
+      statuses: read

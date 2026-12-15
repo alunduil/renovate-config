@@ -215,6 +215,13 @@ requests. Another holds any commit Renovate didn't make, hook fixes
 included, until the repository owner approves. See [Fix hooks on
 Renovate branches](docs/how-to/fix-hooks-on-renovate-branches.md).
 
+## Merge Renovate pull requests when checks pass
+
+Renovate merges only during a run, so a green pull request can wait
+hours for the next one. A reusable workflow requests a run as soon as
+the required checks pass. See [Merge Renovate pull requests when checks
+pass](docs/how-to/merge-renovate-pull-requests-when-checks-pass.md).
+
 ## Contributions
 
 This preset follows the needs of alunduil's repositories and isn't
