@@ -105,12 +105,25 @@ jobs:
               return dashboard;
             };
 
-            const tickRunAgain = async (dashboard) => {
+            const updateBody = async (dashboard, body) => {
               await github.rest.issues.update({
                 ...context.repo,
                 issue_number: dashboard.number,
-                body: dashboard.body.replace(UNTICKED, TICKED),
+                body,
               });
+            };
+
+            // A Renovate run that automerges twice in a row leaves the box
+            // ticked. Ticking it again still starts a run.
+            const requestRun = async (dashboard) => {
+              const unticked = dashboard.body.replace(TICKED, UNTICKED);
+              const wasTicked = unticked !== dashboard.body;
+              if (wasTicked) {
+                await updateBody(dashboard, unticked);
+                await new Promise((resolve) => setTimeout(resolve, 5000));
+              }
+              await updateBody(dashboard, unticked.replace(UNTICKED, TICKED));
+              return wasTicked;
             };
 
             const pull = await findPull();
@@ -134,13 +147,13 @@ jobs:
               core.warning('No open Renovate Dependency Dashboard issue found.');
               return;
             }
-            if (!dashboard.body?.includes(UNTICKED)) {
-              core.info(`#${dashboard.number} has no unticked run-again box.`);
+            if (!dashboard.body?.includes(UNTICKED) && !dashboard.body?.includes(TICKED)) {
+              core.warning(`#${dashboard.number} has no run-again box.`);
               return;
             }
 
-            await tickRunAgain(dashboard);
+            const wasTicked = await requestRun(dashboard);
             core.notice(
-              `Ticked the run-again box on #${dashboard.number} ` +
-                `because #${pull.number} passed its required checks.`,
+              `${wasTicked ? 'Unticked and re-ticked' : 'Ticked'} the run-again box ` +
+                `on #${dashboard.number} because #${pull.number} passed its required checks.`,
             );
