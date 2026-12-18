@@ -37,6 +37,7 @@ jobs:
             const UNTICKED = '- [ ] <!-- manual job -->';
             const TICKED = '- [x] <!-- manual job -->';
             const PASSING_CONCLUSIONS = new Set(['success', 'neutral', 'skipped']);
+            const RETICK_DELAY_MS = 5000;
 
             const findPull = async () => {
               const { data: pulls } = await github.rest.pulls.list({
@@ -113,17 +114,20 @@ jobs:
               });
             };
 
+            const isTicked = (dashboard) => dashboard.body?.includes(TICKED);
+
+            const hasRunAgainBox = (dashboard) =>
+              isTicked(dashboard) || dashboard.body?.includes(UNTICKED);
+
             // A Renovate run that automerges twice in a row leaves the box
             // ticked. Ticking it again still starts a run.
             const requestRun = async (dashboard) => {
               const unticked = dashboard.body.replace(TICKED, UNTICKED);
-              const wasTicked = unticked !== dashboard.body;
-              if (wasTicked) {
+              if (isTicked(dashboard)) {
                 await updateBody(dashboard, unticked);
-                await new Promise((resolve) => setTimeout(resolve, 5000));
+                await new Promise((resolve) => setTimeout(resolve, RETICK_DELAY_MS));
               }
               await updateBody(dashboard, unticked.replace(UNTICKED, TICKED));
-              return wasTicked;
             };
 
             const pull = await findPull();
@@ -147,12 +151,13 @@ jobs:
               core.warning('No open Renovate Dependency Dashboard issue found.');
               return;
             }
-            if (!dashboard.body?.includes(UNTICKED) && !dashboard.body?.includes(TICKED)) {
+            if (!hasRunAgainBox(dashboard)) {
               core.warning(`#${dashboard.number} has no run-again box.`);
               return;
             }
 
-            const wasTicked = await requestRun(dashboard);
+            const wasTicked = isTicked(dashboard);
+            await requestRun(dashboard);
             core.notice(
               `${wasTicked ? 'Unticked and re-ticked' : 'Ticked'} the run-again box ` +
                 `on #${dashboard.number} because #${pull.number} passed its required checks.`,
