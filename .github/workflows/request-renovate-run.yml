@@ -119,8 +119,8 @@ jobs:
             const hasRunAgainBox = (dashboard) =>
               isTicked(dashboard) || dashboard.body?.includes(UNTICKED);
 
-            // A Renovate run that automerges twice in a row leaves the box
-            // ticked. Ticking it again still starts a run.
+            // After a run that merges two pull requests, Renovate leaves the
+            // box ticked.
             const requestRun = async (dashboard) => {
               const unticked = dashboard.body.replace(TICKED, UNTICKED);
               if (isTicked(dashboard)) {
