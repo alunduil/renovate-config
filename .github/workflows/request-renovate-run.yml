@@ -25,6 +25,7 @@ jobs:
       # Concurrent runs could overwrite the dashboard with a stale body.
       group: request-renovate-run
       cancel-in-progress: false
+      queue: max
 
     steps:
       - name: Tick the run-again box when required checks pass
@@ -37,6 +38,7 @@ jobs:
             const UNTICKED = '- [ ] <!-- manual job -->';
             const TICKED = '- [x] <!-- manual job -->';
             const PASSING_CONCLUSIONS = new Set(['success', 'neutral', 'skipped']);
+            const RETICK_DELAY_MS = 5000;
 
             const findPull = async () => {
               const { data: pulls } = await github.rest.pulls.list({
@@ -105,12 +107,28 @@ jobs:
               return dashboard;
             };
 
-            const tickRunAgain = async (dashboard) => {
+            const updateBody = async (dashboard, body) => {
               await github.rest.issues.update({
                 ...context.repo,
                 issue_number: dashboard.number,
-                body: dashboard.body.replace(UNTICKED, TICKED),
+                body,
               });
+            };
+
+            const isTicked = (dashboard) => dashboard.body?.includes(TICKED);
+
+            const hasRunAgainBox = (dashboard) =>
+              isTicked(dashboard) || dashboard.body?.includes(UNTICKED);
+
+            // After a run that merges two pull requests, Renovate leaves the
+            // box ticked.
+            const requestRun = async (dashboard) => {
+              const unticked = dashboard.body.replace(TICKED, UNTICKED);
+              if (isTicked(dashboard)) {
+                await updateBody(dashboard, unticked);
+                await new Promise((resolve) => setTimeout(resolve, RETICK_DELAY_MS));
+              }
+              await updateBody(dashboard, unticked.replace(UNTICKED, TICKED));
             };
 
             const pull = await findPull();
@@ -134,13 +152,14 @@ jobs:
               core.warning('No open Renovate Dependency Dashboard issue found.');
               return;
             }
-            if (!dashboard.body?.includes(UNTICKED)) {
-              core.info(`#${dashboard.number} has no unticked run-again box.`);
+            if (!hasRunAgainBox(dashboard)) {
+              core.warning(`#${dashboard.number} has no run-again box.`);
               return;
             }
 
-            await tickRunAgain(dashboard);
+            const wasTicked = isTicked(dashboard);
+            await requestRun(dashboard);
             core.notice(
-              `Ticked the run-again box on #${dashboard.number} ` +
-                `because #${pull.number} passed its required checks.`,
+              `${wasTicked ? 'Unticked and re-ticked' : 'Ticked'} the run-again box ` +
+                `on #${dashboard.number} because #${pull.number} passed its required checks.`,
             );

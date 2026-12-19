@@ -1,8 +1,16 @@
 # SPDX-FileCopyrightText: 2026 Alex Brandt <alunduil@gmail.com>
 # SPDX-License-Identifier: MIT
 ---
-# GitHub hosts ubuntu-26.04, but actionlint doesn't list it yet
-# (rhysd/actionlint#682). Delete this file once a release does.
+# Each entry covers a GitHub feature that actionlint doesn't know yet.
+# Delete an entry once a release supports its feature.
+
+# rhysd/actionlint#682
 self-hosted-runner:
   labels:
     - ubuntu-26.04
+
+# rhysd/actionlint#657
+paths:
+  .github/workflows/request-renovate-run.yml:
+    ignore:
+      - 'unexpected key "queue" for "concurrency" section'
