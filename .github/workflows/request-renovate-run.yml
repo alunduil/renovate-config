@@ -25,6 +25,7 @@ jobs:
       # Concurrent runs could overwrite the dashboard with a stale body.
       group: request-renovate-run
       cancel-in-progress: false
+      queue: max
 
     steps:
       - name: Tick the run-again box when required checks pass
