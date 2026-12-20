@@ -10,7 +10,7 @@
 # Environment:
 #   GH_TOKEN       alunduil-hook-fix-selftest installation token
 #   ACTIONS_TOKEN  token that reads this repository's Actions runs
-#   BRANCH, BASE_SHA, CASE (whitespace, clean, or workflow)
+#   BRANCH, BASE_SHA, CASE (whitespace, clean, workflow, or action)
 set -euo pipefail
 
 readonly HOOKS_JOB='Run hooks on the Renovate branch'
@@ -75,7 +75,7 @@ expect_fix_commit() {
 }
 
 # A case is three functions, called by name:
-#   <case>_path      the file it changes
+#   <case>_path      the file it changes or creates
 #   <case>_addition  the text it appends to that file
 #   <case>_expect    its assertions, given the planted SHA and CI's run ID
 
@@ -121,22 +121,37 @@ workflow_expect() {
   expect_unchanged "$1"
 }
 
+# The planted file must exist before the hooks run: the push job rejects a fix
+# that adds a file before it looks at the path.
+action_path() { echo .github/actions/hook-fix-selftest/action.yml; }
+action_addition() { printf 'name: hook-fix self-test   \n'; }
+action_expect() {
+  expect_job "$2" "${HOOKS_JOB}" success
+  expect_job "$2" "${PUSH_JOB}" failure
+  expect_unchanged "$1"
+}
+
 create_branch() {
   gh api -X POST "${REPO_API}/git/refs" \
     -f ref="refs/heads/${BRANCH}" -f sha="${BASE_SHA}" >/dev/null
 }
 
 plant() {
-  local path file content
+  local path file content sha_field=()
   path="$("${CASE}_path")"
-  file="$(gh api "${REPO_API}/contents/${path}?ref=${BASE_SHA}")"
+  if file="$(gh api "${REPO_API}/contents/${path}?ref=${BASE_SHA}")"; then
+    sha_field=(-f sha="$(jq -r .sha <<<"${file}")")
+  else
+    # GitHub rejects a write without a sha if the file does exist.
+    file='{"content": ""}'
+  fi
   content="$({
     jq -r .content <<<"${file}" | base64 -d
     "${CASE}_addition"
   } | base64 -w0)"
   gh api -X PUT "${REPO_API}/contents/${path}" \
     -f message="test: plant the ${CASE} hook-fix case" \
-    -f content="${content}" -f sha="$(jq -r .sha <<<"${file}")" -f branch="${BRANCH}" \
+    -f content="${content}" "${sha_field[@]}" -f branch="${BRANCH}" \
     --jq .commit.sha
 }
 

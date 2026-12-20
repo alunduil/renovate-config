@@ -32,8 +32,7 @@ jobs:
       run: ${{ steps.scope.outputs.run }}
 
     steps:
-      # Skip the self-test's own pull requests, which would each open three
-      # more.
+      # Skip the self-test's own pull requests, which would each open more.
       - name: Check changed files
         id: scope
         env:
@@ -69,7 +68,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [whitespace, clean, workflow]
+        case: [whitespace, clean, workflow, action]
     env:
       CASE: ${{ matrix.case }}
       BRANCH: renovate/hook-fix-selftest-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.case }}

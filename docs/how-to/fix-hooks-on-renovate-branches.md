@@ -62,8 +62,8 @@ Every input is optional.
 - A fix arrives as one commit, `style: apply hook fixes`, from
   `alunduil-hook-fix[bot]`.
 - The App pushes only in-place edits to tracked files outside
-  `.github/workflows/`. Any other fix fails the push job; run the hooks
-  by hand.
+  `.github/workflows/` and `.github/actions/`. Any other fix fails the
+  push job; run the hooks by hand.
 - If the fixed commit still fails a hook, the check stays red. The App
   doesn't push a second round.
 - If the branch moved after the hooks ran, the push job skips. The
