@@ -10,7 +10,7 @@
 # Environment:
 #   GH_TOKEN       alunduil-hook-fix-selftest installation token
 #   ACTIONS_TOKEN  token that reads this repository's Actions runs
-#   BRANCH, BASE_SHA, CASE (whitespace, clean, or workflow)
+#   BRANCH, BASE_SHA, CASE (the name of a case defined below)
 set -euo pipefail
 
 readonly HOOKS_JOB='Run hooks on the Renovate branch'
@@ -74,8 +74,14 @@ expect_fix_commit() {
     fail "expected one '${FIX_MESSAGE}' commit by ${FIX_AUTHOR} on ${planted_sha}, got '${fix_commit}'"
 }
 
+expect_rejected() {
+  local planted_sha=$1 ci_run=$2
+  expect_job "${ci_run}" "${PUSH_JOB}" failure
+  expect_unchanged "${planted_sha}"
+}
+
 # A case is three functions, called by name:
-#   <case>_path      the file it changes
+#   <case>_path      the file it changes or creates
 #   <case>_addition  the text it appends to that file
 #   <case>_expect    its assertions, given the planted SHA and CI's run ID
 
@@ -116,10 +122,13 @@ workflow_addition() {
         always_run: true
 EOF
 }
-workflow_expect() {
-  expect_job "$2" "${PUSH_JOB}" failure
-  expect_unchanged "$1"
-}
+workflow_expect() { expect_rejected "$@"; }
+
+# The push job rejects added files before it checks paths, so this case plants
+# the file and lets the trailing-whitespace hook edit it.
+action_path() { echo .github/actions/hook-fix-selftest/action.yml; }
+action_addition() { printf 'name: hook-fix self-test   \n'; }
+action_expect() { expect_rejected "$@"; }
 
 create_branch() {
   gh api -X POST "${REPO_API}/git/refs" \
@@ -127,16 +136,22 @@ create_branch() {
 }
 
 plant() {
-  local path file content
+  local path file content sha_field=()
   path="$("${CASE}_path")"
-  file="$(gh api "${REPO_API}/contents/${path}?ref=${BASE_SHA}")"
+  if file="$(gh api "${REPO_API}/contents/${path}?ref=${BASE_SHA}")"; then
+    sha_field=(-f sha="$(jq -r .sha <<<"${file}")")
+  else
+    # A failed lookup can't overwrite a file: GitHub requires the sha of any
+    # file being replaced.
+    file='{"content": ""}'
+  fi
   content="$({
     jq -r .content <<<"${file}" | base64 -d
     "${CASE}_addition"
   } | base64 -w0)"
   gh api -X PUT "${REPO_API}/contents/${path}" \
     -f message="test: plant the ${CASE} hook-fix case" \
-    -f content="${content}" -f sha="$(jq -r .sha <<<"${file}")" -f branch="${BRANCH}" \
+    -f content="${content}" "${sha_field[@]}" -f branch="${BRANCH}" \
     --jq .commit.sha
 }
 
