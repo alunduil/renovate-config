@@ -124,8 +124,8 @@ EOF
 }
 workflow_expect() { expect_rejected "$@"; }
 
-# The planted file must exist before the hooks run: the push job rejects a fix
-# that adds a file before it looks at the path.
+# The push job rejects added files before it checks paths, so this case plants
+# the file and lets the trailing-whitespace hook edit it.
 action_path() { echo .github/actions/hook-fix-selftest/action.yml; }
 action_addition() { printf 'name: hook-fix self-test   \n'; }
 action_expect() { expect_rejected "$@"; }
@@ -141,7 +141,8 @@ plant() {
   if file="$(gh api "${REPO_API}/contents/${path}?ref=${BASE_SHA}")"; then
     sha_field=(-f sha="$(jq -r .sha <<<"${file}")")
   else
-    # GitHub rejects a write without a sha if the file does exist.
+    # A failed lookup can't overwrite a file: GitHub requires the sha of any
+    # file being replaced.
     file='{"content": ""}'
   fi
   content="$({

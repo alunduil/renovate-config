@@ -185,14 +185,13 @@ jobs:
             exit 1
           fi
 
-      # Local actions run with their calling workflow's permissions, and
-      # Renovate can automerge a fix without review. Pushing .github/workflows
-      # also needs a permission the App lacks.
+      # Renovate can automerge a fix without review, and local actions run with
+      # their caller's permissions. The App can't push .github/workflows.
       - name: Reject fixes to workflow and action files
         run: |
           rejected="$(git diff --cached --name-only -- .github/workflows .github/actions)"
           if [ -n "${rejected}" ]; then
-            echo "::error::Hook fixes touch workflow or action files, which need review; run the hooks by hand."
+            echo "::error::The hooks changed workflow or action files, which need review. Run the hooks by hand."
             echo "${rejected}"
             exit 1
           fi
