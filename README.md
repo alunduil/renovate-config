@@ -123,6 +123,16 @@ no release date, so `automerge-minor` would otherwise hold them for
 review. List `haskell` after `automerge-minor` in `extends`, because
 the later preset wins.
 
+Every other Hackage update waits for review, including packages that
+only the test suite uses. Renovate reads every `build-depends` field
+alike, so it can't tell a test suite's dependency from a library's.
+The same package can be both: QuickCheck is a test dependency in
+collection-json but a library dependency in network-arbitrary. To merge
+test-only updates once checks pass, add a package rule to the
+repository's `renovate.json` that matches those packages with
+`matchDepNames` and sets `automerge: true`. Leave out any package the
+library or an executable also depends on.
+
 ## What changes for a consuming repository
 
 - Update PRs wait until a release is three days old. Digest updates
