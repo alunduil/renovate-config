@@ -211,8 +211,8 @@ at the top level doesn't override the preset.
 ## Fix hooks on Renovate branches
 
 A reusable workflow pushes pre-commit hook fixes to Renovate pull
-requests. A fix needs no approval and doesn't stop Renovate automerging
-the pull request. See [Fix hooks on Renovate
+requests. A pull request with a fix can automerge without approval. See
+[Fix hooks on Renovate
 branches](docs/how-to/fix-hooks-on-renovate-branches.md).
 
 ## Merge Renovate pull requests when checks pass

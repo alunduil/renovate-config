@@ -64,8 +64,7 @@ Every input is optional.
 - The App pushes only in-place edits to tracked files outside
   `.github/workflows/` and `.github/actions/`. Any other fix fails the
   push job; run the hooks by hand.
-- A fix needs no approval and doesn't stop Renovate automerging the
-  pull request.
+- A pull request with a fix can automerge without approval.
 - If the fixed commit still fails a hook, the check stays red. The App
   doesn't push a second round.
 - If the branch moved after the hooks ran, the push job skips. The
