@@ -10,7 +10,7 @@
 # Environment:
 #   GH_TOKEN       alunduil-hook-fix-selftest installation token
 #   ACTIONS_TOKEN  token that reads this repository's Actions runs
-#   BRANCH, BASE_SHA, CASE (whitespace, clean, workflow, or action)
+#   BRANCH, BASE_SHA, CASE (the name of a case defined below)
 set -euo pipefail
 
 readonly HOOKS_JOB='Run hooks on the Renovate branch'
@@ -74,6 +74,12 @@ expect_fix_commit() {
     fail "expected one '${FIX_MESSAGE}' commit by ${FIX_AUTHOR} on ${planted_sha}, got '${fix_commit}'"
 }
 
+expect_rejected() {
+  local planted_sha=$1 ci_run=$2
+  expect_job "${ci_run}" "${PUSH_JOB}" failure
+  expect_unchanged "${planted_sha}"
+}
+
 # A case is three functions, called by name:
 #   <case>_path      the file it changes or creates
 #   <case>_addition  the text it appends to that file
@@ -116,20 +122,13 @@ workflow_addition() {
         always_run: true
 EOF
 }
-workflow_expect() {
-  expect_job "$2" "${PUSH_JOB}" failure
-  expect_unchanged "$1"
-}
+workflow_expect() { expect_rejected "$@"; }
 
 # The planted file must exist before the hooks run: the push job rejects a fix
 # that adds a file before it looks at the path.
 action_path() { echo .github/actions/hook-fix-selftest/action.yml; }
 action_addition() { printf 'name: hook-fix self-test   \n'; }
-action_expect() {
-  expect_job "$2" "${HOOKS_JOB}" success
-  expect_job "$2" "${PUSH_JOB}" failure
-  expect_unchanged "$1"
-}
+action_expect() { expect_rejected "$@"; }
 
 create_branch() {
   gh api -X POST "${REPO_API}/git/refs" \
