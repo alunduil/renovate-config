@@ -123,18 +123,13 @@ no release date, so `automerge-minor` would otherwise hold them for
 review. List `haskell` after `automerge-minor` in `extends`, because
 the later preset wins.
 
-Every other Hackage update waits for review, including packages that
-only the test suite uses. Renovate reads every `build-depends` field
-alike, so it can't tell a test suite's dependency from a library's.
-The same package can be both: QuickCheck is a test dependency in
-collection-json but a library dependency in network-arbitrary.
-
-To merge test-only updates once checks pass, extend the
-`haskell-test-only` preset with the repository's test-only packages as
-arguments, such as
+To merge updates to packages only the test suites use, extend
+`haskell-test-only` after `automerge-minor` and name the packages:
 `github>alunduil/renovate-config:haskell-test-only(QuickCheck, tasty)`.
-Leave out any package the library or an executable also depends on.
-List the preset after `automerge-minor`.
+Name a package only if no library or executable depends on it.
+Renovate can't tell a test suite's dependencies from a library's, so
+each repository lists its own. Under `automerge-minor`, every other
+Hackage update waits for review.
 
 ## What changes for a consuming repository
 

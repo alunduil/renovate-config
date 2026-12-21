@@ -1,9 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Automerge the Hackage packages named in the arguments, which the repository's test suites use and its library and executables don't. List this preset after automerge-minor",
+  "description": "Opt-in automerge for Hackage packages only the test suites use, named as arguments. List it after automerge-minor",
   "packageRules": [
     {
-      "description": "Renovate reads every build-depends field alike, so each repository names its test-only packages. A required check builds and runs the test suite against the update",
+      "description": "A test-only package ships in nothing, and a required check runs the test suite against its update",
       "matchDatasources": ["hackage"],
       "matchJsonata": ["depName in $split('{{args}}', /\\s*,\\s*/)"],
       "automerge": true
