@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Opt-in automerge for Hackage packages only the test suites use, named as arguments. List it after automerge-minor",
+  "packageRules": [
+    {
+      "description": "A test-only package ships in nothing, and a required check runs the test suite against its update",
+      "matchDatasources": ["hackage"],
+      "matchJsonata": ["depName in $split('{{args}}', /\\s*,\\s*/)"],
+      "automerge": true
+    }
+  ]
+}

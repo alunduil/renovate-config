@@ -123,6 +123,14 @@ no release date, so `automerge-minor` would otherwise hold them for
 review. List `haskell` after `automerge-minor` in `extends`, because
 the later preset wins.
 
+To merge updates to packages only the test suites use, extend
+`haskell-test-only` after `automerge-minor` and name the packages:
+`github>alunduil/renovate-config:haskell-test-only(QuickCheck, tasty)`.
+Name a package only if no library or executable depends on it.
+Renovate can't tell a test suite's dependencies from a library's, so
+each repository lists its own. Under `automerge-minor`, every other
+Hackage update waits for review.
+
 ## What changes for a consuming repository
 
 - Update PRs wait until a release is three days old. Digest updates
