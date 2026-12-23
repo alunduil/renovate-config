@@ -25,7 +25,7 @@
       "recreateWhen": "always"
     },
     {
-      "description": "Without a release date, the release-age wait can't guard against a tampered release, so review takes its place. Hooks and actions are exempt because they only change CI. Notes accumulate across rules, so a rule that lifts this hold blanks Hold rather than removing the note",
+      "description": "Without a release date, the release-age wait can't guard against a tampered release, so review takes its place. Hooks and actions are exempt because they only change CI. Rules can add notes but not remove them, so a rule that lifts this hold blanks Hold",
       "matchManagers": ["!github-actions", "!pre-commit"],
       "matchUpdateTypes": ["major", "minor", "patch"],
       "matchJsonata": ["$not($exists(releaseTimestamp))"],

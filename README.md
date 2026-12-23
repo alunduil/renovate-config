@@ -72,9 +72,9 @@ These undated updates still merge:
 A PR that replaces a dependency with another, or rolls back to an
 earlier version, also waits for review.
 
-The body of each PR these presets hold names the [merge
+When a preset holds a PR, the PR's body names the [merge
 policy](https://github.com/alunduil/renovate-config/issues/292) rule
-that holds it and what to do before merging.
+and says what to do before merging.
 
 Renovate normally holds an update for review when a merged PR had the
 same title, such as when a new workflow file pins an older release.
@@ -92,11 +92,10 @@ review only where it can break something no required check sees: set
 `automerge: false` for that dependency in the repository's
 `renovate.json`.
 
-Explain a repository's own hold in that rule's `prBodyNotes`. Renovate
-adds the note below the preset's. A rule that sets `automerge: true` on
-an update the preset holds must also set
-`"prBodyDefinitions": { "Hold": "" }`. Otherwise the PR merges while its
-body still says it's held.
+Explain a repository's own hold in that rule's `prBodyNotes`. If a rule
+sets `automerge: true` on undated updates, also set
+`"prBodyDefinitions": { "Hold": "" }` in it. Otherwise the PR merges
+while its body says it's held.
 
 Extend the preset only when required checks on every PR run the
 pre-commit hooks and catch a broken dependency update. An action update
