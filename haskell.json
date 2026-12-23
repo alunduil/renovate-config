@@ -31,7 +31,8 @@
         "siren-json",
         "templatise"
       ],
-      "automerge": true
+      "automerge": true,
+      "prBodyDefinitions": { "Hold": "" }
     }
   ]
 }

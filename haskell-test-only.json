@@ -6,7 +6,8 @@
       "description": "A test-only package ships in nothing, and a required check runs the test suite against its update",
       "matchDatasources": ["hackage"],
       "matchJsonata": ["depName in $split('{{args}}', /\\s*,\\s*/)"],
-      "automerge": true
+      "automerge": true,
+      "prBodyDefinitions": { "Hold": "" }
     }
   ]
 }

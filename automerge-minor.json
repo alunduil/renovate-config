@@ -26,20 +26,34 @@
       "matchManagers": ["!github-actions", "!pre-commit"],
       "matchUpdateTypes": ["major", "minor", "patch"],
       "matchJsonata": ["$not($exists(releaseTimestamp))"],
-      "automerge": false
+      "automerge": false,
+      "prBodyDefinitions": {
+        "Hold": "Held under rule 6 of the Renovate merge policy (alunduil/renovate-config#292): this release has no date; check its source, then merge."
+      },
+      "prBodyNotes": ["{{{prBodyDefinitions.Hold}}}"]
     },
     {
-      "description": "Tools in a repository's own mise.toml run only in the dev container and CI, where the PR's checks test them",
+      "description": "Renovate leaves automerge off for these types, and neither carries a release date",
+      "matchUpdateTypes": ["replacement", "rollback"],
+      "prBodyDefinitions": {
+        "Hold": "Held under rule 6 of the Renovate merge policy (alunduil/renovate-config#292): this replacement or rollback has no release date; check that you want the new package or version, then merge."
+      },
+      "prBodyNotes": ["{{{prBodyDefinitions.Hold}}}"]
+    },
+    {
+      "description": "Tools in a repository's own mise.toml run only in the dev container and CI, where the PR's checks test them. Notes accumulate across rules, so a rule that lifts a hold blanks its text",
       "matchManagers": ["mise"],
       "matchFileNames": ["mise.toml", ".mise/**"],
-      "automerge": true
+      "automerge": true,
+      "prBodyDefinitions": { "Hold": "" }
     },
     {
       "description": "Releases from alunduil's own organisations need no guard against a tampered upstream",
       "matchSourceUrls": [
         "/^https://github\\.com/(alunduil|dungeon-studio|qua-world)//"
       ],
-      "automerge": true
+      "automerge": true,
+      "prBodyDefinitions": { "Hold": "" }
     }
   ]
 }

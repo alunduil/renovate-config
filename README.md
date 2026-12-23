@@ -54,9 +54,9 @@ beside the default or `application` preset:
 }
 ```
 
-The preset merges every kind of update, majors and 0.x updates
-included. Remove `automerge-workflow-majors` from `extends`: it no
-longer does anything.
+The preset merges version, digest, pin, and lock file updates, majors
+and 0.x updates included. Remove `automerge-workflow-majors` from
+`extends`: it no longer does anything.
 
 A version update without a release date, such as a Hackage release,
 waits for review. The three-day release-age wait can't apply to it.
@@ -68,6 +68,13 @@ These undated updates still merge:
 - Releases from alunduil, dungeon-studio, or qua-world. Hackage gives
   no source to match, so alunduil's Hackage packages need the `haskell`
   preset.
+
+A PR that replaces a dependency with another, or rolls back to an
+earlier version, also waits for review.
+
+The body of each PR these presets hold names the [merge
+policy](https://github.com/alunduil/renovate-config/issues/292) rule
+that holds it and what to do before merging.
 
 Renovate normally holds an update for review when a merged PR had the
 same title, such as when a new workflow file pins an older release.
@@ -84,6 +91,12 @@ Review or a CI run comes too late to catch one. Hold an update for
 review only where it can break something no required check sees: set
 `automerge: false` for that dependency in the repository's
 `renovate.json`.
+
+Explain a repository's own hold in that rule's `prBodyNotes`. Renovate
+adds the note below the preset's. A rule that sets `automerge: true` on
+an update the preset holds must also set
+`"prBodyDefinitions": { "Hold": "" }`. Otherwise the PR merges while its
+body still says it's held.
 
 Extend the preset only when required checks on every PR run the
 pre-commit hooks and catch a broken dependency update. An action update
@@ -199,6 +212,7 @@ the preset's value; these merge with it instead:
 | Field                 | Effect                                            |
 | --------------------- | ------------------------------------------------- |
 | `packageRules`        | Appended after the preset's, so yours win.        |
+| `prBodyNotes`         | Added below the preset's notes on the same PR.    |
 | `customManagers`      | Appended to the preset's managers.                |
 | `addLabels`           | Adds to `labels` without dropping `dependencies`. |
 | `additionalReviewers` | Adds to `reviewers` without dropping alunduil.    |
