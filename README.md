@@ -86,11 +86,9 @@ The preset keeps automerge on for these updates, at two costs:
 - A reverted update merges again once checks pass. Block the version
   with a package rule when reverting.
 
-The three-day release-age wait defends against a tampered release.
-Review or a CI run comes too late to catch one. Hold an update for
-review only where it can break something no required check sees: set
-`automerge: false` for that dependency in the repository's
-`renovate.json`.
+[ADR 0009][adr-0009] sets the policy for which updates merge and which
+wait. To hold a dependency that the policy says should wait, set
+`automerge: false` for it in the repository's `renovate.json`.
 
 Explain a repository's own hold in that rule's `prBodyNotes`. If a rule
 sets `automerge: true` on undated updates, also set
@@ -247,3 +245,5 @@ pass](docs/how-to/merge-renovate-pull-requests-when-checks-pass.md).
 
 This preset follows the needs of alunduil's repositories and isn't
 accepting contributions.
+
+[adr-0009]: https://github.com/alunduil/alunduil-infrastructure/blob/main/docs/adr/0009-hold-only-the-updates-checks-cannot-cover.md
