@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Opt-in automerge for dev container updates without a release date. List it after automerge-minor, and only where a required check builds the dev container on every PR",
+  "packageRules": [
+    {
+      "description": "A dev container ships in nothing, and a required check builds it with the update",
+      "matchManagers": ["devcontainer", "dockerfile"],
+      "matchFileNames": [".devcontainer/**"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "automerge": true,
+      "prBodyDefinitions": { "Hold": "" }
+    }
+  ]
+}
