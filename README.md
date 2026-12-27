@@ -111,18 +111,8 @@ A repository that pins `prek` needs a required check that runs
 Under `automerge-minor`, new versions of dev container features and
 Microsoft's base images wait for review, because their registries give
 no release date. To merge them once checks pass, majors included, extend
-`automerge-devcontainer` after `automerge-minor`:
-
-```json
-{
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "github>alunduil/renovate-config",
-    "github>alunduil/renovate-config:automerge-minor",
-    "github>alunduil/renovate-config:automerge-devcontainer"
-  ]
-}
-```
+`github>alunduil/renovate-config:automerge-devcontainer` after
+`automerge-minor`.
 
 Extend it only when a required check builds the dev container and
 reports on every PR. Without that check, a broken feature or image
@@ -130,8 +120,7 @@ merges.
 
 The preset covers features and images in `.devcontainer/`, including
 images in a Dockerfile there. Replacements and rollbacks still wait for
-review. To hold one feature or image, set `automerge: false` for it in
-the repository's `renovate.json`.
+review.
 
 ## Update a Haskell library
 
