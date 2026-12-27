@@ -106,21 +106,19 @@ check runs.
 A repository that pins `prek` needs a required check that runs
 `prek run --all-files`, since only that check catches a broken update.
 
-### Automerge dev container updates
+## Automerge dev container updates
 
-Under `automerge-minor`, new versions of dev container features and
-Microsoft's base images wait for review, because their registries give
-no release date. To merge them once checks pass, majors included, extend
+To merge dev container updates once checks pass, majors included, extend
 `github>alunduil/renovate-config:automerge-devcontainer` after
-`automerge-minor`.
+`automerge-minor`. With `automerge-minor` alone, new versions of features
+and of Microsoft's base images wait for review, because their registries
+give no release date.
 
-Extend it only when a required check builds the dev container and
-reports on every PR. Without that check, a broken feature or image
-merges.
+Extend the preset only when a required check builds the dev container on
+every PR. Without that check, a broken feature or image merges.
 
-The preset covers features and images in `.devcontainer/`, including
-images in a Dockerfile there. Replacements and rollbacks still wait for
-review.
+The preset covers `.devcontainer/`, including base images in a
+Dockerfile there. Replacements and rollbacks still wait for review.
 
 ## Update a Haskell library
 
