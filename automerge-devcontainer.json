@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Opt-in exemption from automerge-minor's hold on undated updates, for dev container features and images. List it after automerge-minor, only where a required check builds the dev container on every PR.",
+  "packageRules": [
+    {
+      "description": "GHCR and MCR give no release date. The dev container ships nothing, and the required build catches a broken feature or image",
+      "matchManagers": ["devcontainer", "dockerfile"],
+      "matchFileNames": [".devcontainer/**"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "automerge": true,
+      "prBodyDefinitions": { "Hold": "" }
+    }
+  ]
+}
