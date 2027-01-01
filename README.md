@@ -55,8 +55,8 @@ beside the default or `application` preset:
 ```
 
 The preset merges version, digest, pin, and lock file updates, majors
-and 0.x updates included. Remove `automerge-workflow-majors` from
-`extends`: it no longer does anything.
+and 0.x updates included. The `automerge-workflow-majors` preset does
+nothing; remove it from `extends`.
 
 A version update without a release date, such as a Hackage release,
 waits for review. The three-day release-age wait can't apply to it.
@@ -172,9 +172,9 @@ Hackage update waits for review.
   images with more than about 1,000 tags, such as `node` and
   `postgres`. Docker Hub lists only 1,000 tags to anonymous clients,
   so Renovate gets no dates for larger images. The Dependency
-  Dashboard lists this as a warning under Repository Problems. Under
-  `automerge-minor`, an undated version update waits for review, while
-  an undated digest merges.
+  Dashboard lists the missing dates as a warning under Repository
+  Problems. Under `automerge-minor`, an undated version update waits
+  for review, while an undated digest merges.
 - Automerge PRs merge once the branch ruleset's required checks pass,
   whatever other checks report. Keep automerge off in a repository
   without required checks.
