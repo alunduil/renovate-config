@@ -55,8 +55,8 @@ beside the default or `application` preset:
 ```
 
 The preset merges version, digest, pin, and lock file updates, majors
-and 0.x updates included. Remove `automerge-workflow-majors` from
-`extends`: it no longer does anything.
+and 0.x updates included. The `automerge-workflow-majors` preset does
+nothing; remove it from `extends`.
 
 A version update without a release date, such as a Hackage release,
 waits for review. The three-day release-age wait can't apply to it.
@@ -166,15 +166,16 @@ Hackage update waits for review.
 - Releases from alunduil, dungeon-studio, and qua-world skip the wait,
   including digest updates to a shared workflow pinned to `# main`. A
   branch ref ages from its latest commit, so a busy branch would never
-  clear it.
+  clear the wait.
 - Updates without a release date skip the wait. These include
-  Hackage releases, GHCR and MCR digests, and digests of Docker Hub
+  Hackage releases, digests from the GitHub Container Registry (GHCR)
+  and Microsoft Container Registry (MCR), and digests of Docker Hub
   images with more than about 1,000 tags, such as `node` and
   `postgres`. Docker Hub lists only 1,000 tags to anonymous clients,
   so Renovate gets no dates for larger images. The Dependency
-  Dashboard lists this as a warning under Repository Problems. Under
-  `automerge-minor`, an undated version update waits for review, while
-  an undated digest merges.
+  Dashboard lists the missing dates as a warning under Repository
+  Problems. Under `automerge-minor`, an undated version update waits
+  for review, while an undated digest merges.
 - Automerge PRs merge once the branch ruleset's required checks pass,
   whatever other checks report. Keep automerge off in a repository
   without required checks.
@@ -195,12 +196,15 @@ Hackage update waits for review.
   renovatebot/pre-commit-hooks to v45.4.0".
 - Renovate changes the files `mise lock` writes under `.mise/locks/`
   only together with `mise.lock`, which records their digest.
+- For lychee installed in mise as `github:lycheeverse/lychee`,
+  Renovate opens a PR only for a release with an
+  `x86_64-unknown-linux-musl` build.
 - Every PR carries the `dependencies` label and an OpenSSF Scorecard
   column.
 - PRs open as soon as the wait clears, at most two per hour, against
   each repository's own default branch.
 - When the default branch moves, Renovate rebases PRs that change a
-  lockfile, such as npm, Cargo, Poetry, mise, and Terraform updates.
+  lock file, such as npm, Cargo, Poetry, mise, and Terraform updates.
   Action, hook, image, Ansible Galaxy, and cabal PRs rebase only on
   conflict, so one merge doesn't restart CI on every other open PR.
 
