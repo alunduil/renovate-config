@@ -26,7 +26,7 @@
     "lychee-musl": {
       "defaultRegistryUrlTemplate": "https://api.github.com/repos/{{packageName}}/releases?per_page=100",
       "transformTemplates": [
-        "{\"releases\": [$[$count(assets[name = \"lychee-x86_64-unknown-linux-musl.tar.gz\"]) > 0 and draft = false and prerelease = false].{\"version\": tag_name, \"releaseTimestamp\": published_at, \"changelogUrl\": html_url}], \"sourceUrl\": \"https://github.com/lycheeverse/lychee\"}"
+        "{\"releases\": [$[$count(assets[$contains(name, /x86_64-unknown-linux-musl\\.tar\\.gz$/)]) > 0 and draft = false and prerelease = false].{\"version\": tag_name, \"releaseTimestamp\": published_at, \"changelogUrl\": html_url}], \"sourceUrl\": \"https://github.com/lycheeverse/lychee\"}"
       ]
     }
   },
