@@ -22,6 +22,14 @@
   "minimumReleaseAgeBehaviour": "timestamp-optional",
   "ignoreTests": true,
   "osvVulnerabilityAlerts": true,
+  "customDatasources": {
+    "lychee-musl": {
+      "defaultRegistryUrlTemplate": "https://api.github.com/repos/{{packageName}}/releases?per_page=100",
+      "transformTemplates": [
+        "{\"releases\": [$[$count(assets[name = \"lychee-x86_64-unknown-linux-musl.tar.gz\"]) > 0 and draft = false and prerelease = false].{\"version\": tag_name, \"releaseTimestamp\": published_at, \"changelogUrl\": html_url}], \"sourceUrl\": \"https://github.com/lycheeverse/lychee\"}"
+      ]
+    }
+  },
   "packageRules": [
     {
       "description": "These update types carry no release timestamp, so the release-age wait would hold them forever without opening a PR",
@@ -65,6 +73,11 @@
       "matchManagers": ["pep621"],
       "matchFileNames": [".mise/locks/**"],
       "enabled": false
+    },
+    {
+      "description": "Consumers install lychee's musl build, so a release without one can't be locked",
+      "matchDepNames": ["github:lycheeverse/lychee"],
+      "overrideDatasource": "custom.lychee-musl"
     }
   ]
 }

@@ -195,6 +195,9 @@ Hackage update waits for review.
   renovatebot/pre-commit-hooks to v45.4.0".
 - Renovate changes the files `mise lock` writes under `.mise/locks/`
   only together with `mise.lock`, which records their digest.
+- Renovate opens a PR for lychee only when its release includes an
+  `x86_64-unknown-linux-musl` build, which repositories install with
+  mise. A release without one gets no PR.
 - Every PR carries the `dependencies` label and an OpenSSF Scorecard
   column.
 - PRs open as soon as the wait clears, at most two per hour, against
