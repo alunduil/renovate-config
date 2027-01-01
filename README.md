@@ -166,7 +166,7 @@ Hackage update waits for review.
 - Releases from alunduil, dungeon-studio, and qua-world skip the wait,
   including digest updates to a shared workflow pinned to `# main`. A
   branch ref ages from its latest commit, so a busy branch would never
-  clear it.
+  clear the wait.
 - Updates without a release date skip the wait. These include
   Hackage releases, digests from the GitHub Container Registry (GHCR)
   and Microsoft Container Registry (MCR), and digests of Docker Hub
@@ -204,7 +204,7 @@ Hackage update waits for review.
 - PRs open as soon as the wait clears, at most two per hour, against
   each repository's own default branch.
 - When the default branch moves, Renovate rebases PRs that change a
-  lockfile, such as npm, Cargo, Poetry, mise, and Terraform updates.
+  lock file, such as npm, Cargo, Poetry, mise, and Terraform updates.
   Action, hook, image, Ansible Galaxy, and cabal PRs rebase only on
   conflict, so one merge doesn't restart CI on every other open PR.
 
