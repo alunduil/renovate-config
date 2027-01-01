@@ -75,7 +75,7 @@
       "enabled": false
     },
     {
-      "description": "Consumers install lychee's musl build, so a release without one can't be locked",
+      "description": "Consumers install lychee's musl build, so `mise lock` fails on a release without one",
       "matchDepNames": ["github:lycheeverse/lychee"],
       "overrideDatasource": "custom.lychee-musl"
     }

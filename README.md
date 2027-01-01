@@ -197,8 +197,7 @@ Hackage update waits for review.
   only together with `mise.lock`, which records their digest.
 - Renovate opens a PR for lychee installed as
   `github:lycheeverse/lychee` in mise only when the release includes
-  an `x86_64-unknown-linux-musl` build. A release without one gets no
-  PR.
+  an `x86_64-unknown-linux-musl` build.
 - Every PR carries the `dependencies` label and an OpenSSF Scorecard
   column.
 - PRs open as soon as the wait clears, at most two per hour, against
