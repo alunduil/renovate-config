@@ -168,7 +168,8 @@ Hackage update waits for review.
   branch ref ages from its latest commit, so a busy branch would never
   clear it.
 - Updates without a release date skip the wait. These include
-  Hackage releases, GHCR and MCR digests, and digests of Docker Hub
+  Hackage releases, digests from the GitHub Container Registry (GHCR)
+  and Microsoft Container Registry (MCR), and digests of Docker Hub
   images with more than about 1,000 tags, such as `node` and
   `postgres`. Docker Hub lists only 1,000 tags to anonymous clients,
   so Renovate gets no dates for larger images. The Dependency
@@ -195,9 +196,9 @@ Hackage update waits for review.
   renovatebot/pre-commit-hooks to v45.4.0".
 - Renovate changes the files `mise lock` writes under `.mise/locks/`
   only together with `mise.lock`, which records their digest.
-- Renovate opens a PR for lychee installed as
-  `github:lycheeverse/lychee` in mise only when the release includes
-  an `x86_64-unknown-linux-musl` build.
+- For lychee installed in mise as `github:lycheeverse/lychee`,
+  Renovate opens a PR only for a release with an
+  `x86_64-unknown-linux-musl` build.
 - Every PR carries the `dependencies` label and an OpenSSF Scorecard
   column.
 - PRs open as soon as the wait clears, at most two per hour, against
